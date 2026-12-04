@@ -14,12 +14,18 @@ export interface OptionProps {
   breadcrumb: string[];
   tokens: string[];
   selected: boolean;
+
+  /**
+   * Draws a line that separates the option from the one above.
+   */
+  divider: boolean;
+
   onMouseMove: () => void;
   onClick: () => void;
 }
 
 export function Option(props: OptionProps) {
-  const { id, result, type, breadcrumb, tokens, selected, onMouseMove, onClick } = props;
+  const { id, result, type, breadcrumb, tokens, selected, divider, onMouseMove, onClick } = props;
 
   const { navigation } = useContext();
 
@@ -39,12 +45,12 @@ export function Option(props: OptionProps) {
       tabIndex={-1}
       onMouseMove={onMouseMove}
       onClick={onClick}
-      {...stylex.props(styles.option, selected && styles.optionSelected)}
+      {...stylex.props(styles.option, divider && styles.optionDivider, selected && styles.optionSelected)}
     >
       <span {...stylex.props(styles.optionIcon)}>{type?.icon ?? <Icons.ChevronsRight width={16} height={16} />}</span>
       <span {...stylex.props(styles.optionText)}>
         <span {...stylex.props(styles.optionTitle)}>{highlight(result.title, tokens)}</span>
-        {breadcrumb.length > 0 && <span {...stylex.props(styles.optionMeta)}>{breadcrumb.join(" › ")}</span>}
+        <span {...stylex.props(styles.optionMeta)}>{breadcrumb.length > 0 ? breadcrumb.join(" › ") : result.path}</span>
         {result.snippet && <span {...stylex.props(styles.optionSnippet)}>{highlight(result.snippet, tokens)}</span>}
       </span>
       <span {...stylex.props(styles.optionType)}>{type?.label ?? result.type}</span>
@@ -89,13 +95,26 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "flex-start",
     gap: 12,
-    paddingBlock: 8,
-    paddingInline: 8,
+    paddingBlock: 10,
+    paddingInline: 10,
     borderRadius: 8,
     color: "inherit",
     textDecoration: "none",
     cursor: "pointer",
     scrollMarginBlock: 8,
+  },
+  optionDivider: {
+    position: "relative",
+
+    "::before": {
+      content: '""',
+      position: "absolute",
+      top: 0,
+      left: 38,
+      right: 10,
+      height: 1,
+      backgroundColor: "var(--timvir-border-color)",
+    },
   },
   optionSelected: {
     backgroundColor: "var(--timvir-sidebar-highlight-color)",
@@ -131,7 +150,11 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
   },
   optionSnippet: {
-    marginTop: 2,
+    marginTop: 6,
+    paddingLeft: 10,
+    borderLeftWidth: 2,
+    borderLeftStyle: "solid",
+    borderLeftColor: "var(--timvir-border-color)",
     fontSize: 13,
     lineHeight: "19px",
     color: "var(--timvir-secondary-text-color)",

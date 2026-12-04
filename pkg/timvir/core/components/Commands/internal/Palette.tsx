@@ -149,6 +149,7 @@ export function Palette(props: PaletteProps) {
               breadcrumb={breadcrumb(toc, result.path)}
               tokens={tokens}
               selected={index === activeIndex}
+              divider={index > 0 && index !== activeIndex && index - 1 !== activeIndex}
               onMouseMove={() => {
                 if (index !== activeIndex) {
                   setActive(index);
