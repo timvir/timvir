@@ -17,6 +17,19 @@ import { anchorize } from "../pkg/timvir/builtins/anchorize.ts";
 const appDir = "src/app/(content)";
 const output = "public/search-index.json";
 
+/**
+ * Blocks that are indexed, and the attribute whose value is their title. The value
+ * must be a string literal, and must appear on the page as is.
+ */
+const blocks: Record<string, { type: string; attribute: string }> = {
+  Code: { type: "code", attribute: "caption" },
+  Exhibit: { type: "exhibit", attribute: "caption" },
+  /*
+   * Viewport has no caption prop, its caption shows the source URL.
+   */
+  Viewport: { type: "viewport", attribute: "src" },
+};
+
 const documents = pages().flatMap(({ route, file }) => indexPage(route, file));
 const index: SearchIndex = { version: 1, documents };
 
@@ -98,16 +111,11 @@ function indexPage(route: string, file: string): SearchDocument[] {
         return SKIP;
       }
 
-      if (n.type === "mdxJsxFlowElement" && n.name === "Exhibit") {
-        const caption = n.attributes.find((a) => a.type === "mdxJsxAttribute" && a.name === "caption")?.value;
-        if (typeof caption === "string") {
-          documents.push({
-            type: "exhibit",
-            title: caption,
-            path: route,
-            anchor: section.anchor,
-            textFragment: caption,
-          });
+      if (n.type === "mdxJsxFlowElement" && n.name && n.name in blocks) {
+        const block = blocks[n.name];
+        const title = n.attributes.find((a) => a.type === "mdxJsxAttribute" && a.name === block.attribute)?.value;
+        if (typeof title === "string") {
+          documents.push({ type: block.type, title, path: route, anchor: section.anchor, textFragment: title });
         }
       }
     });

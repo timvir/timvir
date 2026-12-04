@@ -94,8 +94,8 @@ interface Props extends Omit<React.ComponentProps<typeof Root>, "className" | "s
     provider?: SearchProvider;
 
     /**
-     * Icons and labels for result types. Built-in types are "page", "heading" and
-     * "exhibit"; entries here override them.
+     * Icons and labels for result types. Built-in types are "page", "heading",
+     * "code", "exhibit" and "viewport"; entries here override them.
      */
     types?: Record<string, SearchResultType>;
   };

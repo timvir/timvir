@@ -1,7 +1,7 @@
 # Search
 
 Timvir has a built-in search dialog.
-It lists pages, headings, and exhibits that match the query, together with the location where each was found.
+It lists pages, headings, and blocks (Code, Exhibit, Viewport) that match the query, together with the location where each was found.
 
 To open the search, either:
 
@@ -44,7 +44,7 @@ const provider = indexSearch({
 });
 ```
 
-The index is a list of documents, each one a page, a section under a heading, or an exhibit:
+The index is a list of documents, each one a page, a section under a heading, or a block:
 
 ```json
 {
@@ -78,7 +78,7 @@ const provider = {
 ## Result Types
 
 Each result has a `type`.
-The dialog shows the built-in types `page`, `heading`, and `exhibit` with their own icon and label.
+The dialog shows the built-in types `page`, `heading`, `code`, `exhibit`, and `viewport` with their own icon and label.
 Providers can return any other type, and configure how it is shown:
 
 ```typescript

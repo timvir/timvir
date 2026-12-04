@@ -10,5 +10,6 @@ export { default as Image } from "./Image";
 export { default as Info } from "./Info";
 export { default as Link } from "./Link";
 export { default as Menu } from "./Menu";
+export { default as Monitor } from "./Monitor";
 export { default as Search } from "./Search";
 export { default as XOctagon } from "./XOctagon";

@@ -13,7 +13,9 @@ import { Option } from "./Option";
 const builtinTypes: Record<string, SearchResultType> = {
   page: { label: "Page", icon: <Icons.FileText width={16} height={16} /> },
   heading: { label: "Heading", icon: <Icons.Hash width={16} height={16} /> },
+  code: { label: "Code", icon: <Icons.Code width={16} height={16} /> },
   exhibit: { label: "Exhibit", icon: <Icons.Image width={16} height={16} /> },
+  viewport: { label: "Viewport", icon: <Icons.Monitor width={16} height={16} /> },
 };
 
 const debounceDelay = 60;
