@@ -7,7 +7,7 @@ import { Message } from "../../Message";
 
 <Sample variant="basic" />
 
-`<States>` renders its children once for each state, each with a label underneath.
+`<States>` renders its children once for each state, each with a label above it.
 In each copy, the CSS rules for that state's pseudo-classes apply as if the user were hovering, focusing or pressing the component.
 The supported pseudo-classes are `:hover`, `:active`, `:focus`, `:focus-visible` and `:focus-within`.
 
@@ -25,6 +25,16 @@ The exhibit then shows all states in one frame, and a visual test that screensho
 ```
 
 Without the `states` prop, the block shows `default`, `hover`, `focus-visible` and `active`.
+
+## Layout
+
+By default, the states are placed side by side with equal space between them and at the edges, and wrap onto more lines when they don't fit.
+This suits small inline components such as buttons, links or inputs.
+
+For block components that should take the full width, such as list rows or cards, set `layout="column"`.
+The states are then stacked vertically.
+
+<Sample variant="column" />
 
 ## How it works
 

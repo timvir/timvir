@@ -24,6 +24,17 @@ interface Props extends React.ComponentPropsWithRef<typeof Root> {
    * @default ["default", "hover", "focus-visible", "active"]
    */
   states?: readonly State[];
+
+  /**
+   * How the states are arranged. `row` places them side by side with equal
+   * space between them and at the edges, wrapping when they don't fit, which
+   * suits small inline components such as buttons.
+   * `column` stacks them and gives each the full width, which suits block
+   * components.
+   *
+   * @default "row"
+   */
+  layout?: "row" | "column";
 }
 
 const defaultStates: readonly State[] = ["default", "hover", "focus-visible", "active"];
@@ -64,7 +75,7 @@ function labelOf(state: State): string {
 export function States(props: Props) {
   const block = useBlock(props);
 
-  const { states = defaultStates, children, className, ...rest } = block.props;
+  const { states = defaultStates, layout = "row", children, className, ...rest } = block.props;
 
   const [settled, setSettled] = React.useState(false);
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -92,7 +103,7 @@ export function States(props: Props) {
     };
   }, []);
 
-  const rootStyleProps = stylex.props(layoutStyles.block, styles.root);
+  const rootStyleProps = stylex.props(layoutStyles.block, styles.root, styles[layout]);
 
   return (
     <Root
@@ -105,15 +116,19 @@ export function States(props: Props) {
       {states.map((state) => {
         const label = labelOf(state);
         return (
-          <div key={label} data-timvir-b-states-item {...stylex.props(styles.item)}>
+          <div
+            key={label}
+            data-timvir-b-states-item
+            {...stylex.props(layout === "row" ? styles.rowItem : styles.columnItem)}
+          >
+            <div data-timvir-b-states-label {...stylex.props(typography.base, styles.label)}>
+              {label}
+            </div>
             <div
               data-timvir-b-states-frame
               className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}
             >
               {children}
-            </div>
-            <div data-timvir-b-states-label {...stylex.props(typography.base, styles.label)}>
-              {label}
             </div>
           </div>
         );
@@ -124,17 +139,36 @@ export function States(props: Props) {
 
 const styles = stylex.create({
   root: {
+    margin: 0,
+  },
+
+  row: {
     display: "flex",
     flexWrap: "wrap",
-    alignItems: "flex-start",
+    justifyContent: "space-evenly",
     gap: 24,
   },
 
-  item: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-start",
-    gap: 6,
+  column: {
+    display: "grid",
+    rowGap: 24,
+  },
+
+  /*
+   * Labels sit at the top, frames are centered in the remaining height, so
+   * labels line up across a line even when the frames differ in height.
+   */
+  rowItem: {
+    display: "grid",
+    gridTemplateRows: "auto 1fr",
+    rowGap: 8,
+    justifyItems: "center",
+    alignItems: "center",
+  },
+
+  columnItem: {
+    display: "grid",
+    rowGap: 8,
   },
 
   label: {
