@@ -5,6 +5,7 @@ import * as React from "react";
 import * as builtins from "timvir/builtins";
 import { makeBus } from "timvir/bus";
 import { Provider, type Value } from "timvir/context";
+import { type SearchProvider, type SearchResultType, tocSearch } from "timvir/search";
 import { layoutStyles } from "../../layout";
 import { Commands } from "../Commands";
 import { NavigationFooter } from "../NavigationFooter";
@@ -73,24 +74,30 @@ interface Props extends Omit<React.ComponentProps<typeof Root>, "className" | "s
   };
 
   /**
-   * Search Configuration. When provided, then the Search menu will appear in the sidebar.
+   * Search configuration. When provided, a search button appears in the sidebar. The
+   * search dialog also opens with Cmd+K or Cmd+P.
    */
   search?: {
     /**
-     * The label that is used in th sidebar for the search menu.
+     * The label of the search button in the sidebar.
      *
-     * @default "Quick Search"
+     * @defaultValue "Search docs"
      */
     label?: React.ReactNode;
 
     /**
-     * The Search component. It is always rendered in the DOM tree. When the search menu
-     * is activated, then the 'open' prop is set to true.
+     * Pass a referentially stable object (a module-level constant, or memoized in your
+     * component).
+     *
+     * @defaultValue a provider that searches the page titles in the table of contents
      */
-    Component: React.ComponentType<{
-      open: boolean;
-      onClose: (ev: React.SyntheticEvent<HTMLElement>) => void;
-    }>;
+    provider?: SearchProvider;
+
+    /**
+     * Icons and labels for result types. Built-in types are "page", "heading" and
+     * "exhibit"; entries here override them.
+     */
+    types?: Record<string, SearchResultType>;
   };
 
   /**
@@ -141,6 +148,8 @@ export function Page(props: Props) {
     },
   });
 
+  const searchProvider = React.useMemo(() => search?.provider ?? tocSearch(toc), [search?.provider, toc]);
+
   const [bus] = React.useState(makeBus);
   const context = React.useMemo<Value>(
     () => ({
@@ -186,22 +195,6 @@ export function Page(props: Props) {
     },
   );
 
-  useHotkeys(
-    {
-      key: "escape",
-    },
-    (ev) => {
-      if (state.search.open) {
-        ev.preventDefault();
-        setState({
-          search: {
-            open: false,
-          },
-        });
-      }
-    },
-  );
-
   return (
     <Provider value={context}>
       <Root {...rest} {...stylex.props(styles.root)}>
@@ -235,6 +228,8 @@ export function Page(props: Props) {
 
       <Commands
         open={state.search.open}
+        provider={searchProvider}
+        types={search?.types}
         onClose={() => {
           setState({
             search: {

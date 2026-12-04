@@ -8,6 +8,7 @@ knip.config.d.ts
 /node_modules/
 /.next/
 /public/images/
+/public/search-index.json
 
 /pkg/*/node_modules/
 

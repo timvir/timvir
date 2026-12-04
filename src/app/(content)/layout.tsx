@@ -5,13 +5,22 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type * as React from "react";
 import { Page } from "timvir/core";
-import { defaultSearch, Search } from "timvir/search";
+import { indexSearch } from "timvir/search";
 import toc from "../../timvir/toc";
 
 const search: React.ComponentPropsWithoutRef<typeof Page>["search"] = {
-  Component: function Component(props) {
-    return <Search {...props} {...defaultSearch(toc)} />;
-  },
+  /*
+   * Built by scripts/search-index.ts before `next dev` and `next build`.
+   */
+  provider: indexSearch({
+    load: async () => {
+      const response = await fetch("/search-index.json");
+      if (!response.ok) {
+        throw new Error(`Failed to load the search index: ${response.status}`);
+      }
+      return response.json();
+    },
+  }),
 };
 
 const navigation: React.ComponentPropsWithoutRef<typeof Page>["navigation"] = {
