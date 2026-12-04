@@ -7,6 +7,7 @@ const urls = [
   "/blocks/ColorBar",
   "/blocks/Exhibit",
   "/blocks/Message",
+  "/blocks/States",
   "/blocks/Swatch",
   "/blocks/WebLink",
 ];

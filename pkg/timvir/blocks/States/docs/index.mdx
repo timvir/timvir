@@ -1,0 +1,91 @@
+import { Message } from "../../Message";
+
+# States
+
+> Renders a component once per interactive state, side by side.
+> Readers see the hover, focus and active styles of a component without interacting with it, and visual tests capture them in a single screenshot.
+
+<Sample variant="basic" />
+
+`<States>` renders its children once for each state, each with a label underneath.
+In each copy, the CSS rules for that state's pseudo-classes apply as if the user were hovering, focusing or pressing the component.
+The supported pseudo-classes are `:hover`, `:active`, `:focus`, `:focus-visible` and `:focus-within`.
+
+Place `<States>` inside an `<Exhibit>`.
+The exhibit then shows all states in one frame, and a visual test that screenshots each exhibit captures all of them without knowing that the component is interactive.
+
+## Usage
+
+```jsx
+<Exhibit caption="Button">
+  <States states={["default", "hover", "focus-visible", "active"]}>
+    <Button>Download</Button>
+  </States>
+</Exhibit>
+```
+
+Without the `states` prop, the block shows `default`, `hover`, `focus-visible` and `active`.
+
+## How it works
+
+The block rewrites the stylesheets of the page in the browser.
+In every style rule, it replaces each of the supported pseudo-classes with a selector that also matches inside the copy for that state.
+For example, `.button:hover` becomes `.button:is(:hover, .timvir-s-hover *, …)`.
+The rewritten selector has the same specificity as the original, and the rule keeps its place in the stylesheet, so the cascade is unchanged.
+
+Stylesheets added later, for example by CSS-in-JS libraries in development or after a client-side navigation, are rewritten when they appear.
+
+## Ancestor states
+
+Selectors that put the pseudo-class on an ancestor work too.
+This includes StyleX `stylex.when.ancestor(":hover")`.
+
+<Sample variant="ancestor" />
+
+## Pseudo-elements
+
+Styles of pseudo-elements that depend on a state, such as `a:hover::after`, apply as well.
+
+<Sample variant="pseudoElement" />
+
+## Target
+
+By default, every element inside a copy is in the state.
+For a single element such as a button, that is what you want.
+For a composite component, such as a menu, every item appears hovered at once.
+
+<Sample variant="target" />
+
+Add the `data-timvir-state-target` attribute to the element that should be in the state.
+Then `:hover`, `:active` and `:focus-within` apply only to the target and its ancestors, and `:focus` and `:focus-visible` apply only to the target, as they would for a real pointer or keyboard focus.
+
+<Sample variant="target" props={{ target: true }} />
+
+## Combined states
+
+Pass an array to show several states at once, for example a field that is both hovered and focused.
+
+Some states imply others, as they do in the browser.
+`focus-visible` also turns on `:focus` and `:focus-within`, `focus` also turns on `:focus-within`, and `active` also turns on `:hover`.
+
+<Sample variant="focusWithin" />
+
+## Limitations
+
+<Message variant="warning">
+  Only CSS is affected. Hover effects driven by JavaScript, such as `onMouseEnter` handlers or tooltips, don't show.
+</Message>
+
+- **Cross-origin stylesheets** can't be read by the page and are skipped silently.
+  Load them with `crossorigin="anonymous"` (and CORS headers on the server) to include them.
+- **The browser's default focus ring** comes from the user agent stylesheet, which can't be rewritten.
+  The block draws an approximation on the target, or on focusable elements directly inside the copy.
+- **Pseudo-classes after a pseudo-element**, such as `::-webkit-scrollbar-thumb:hover` or `::part(label):hover`, are left unchanged.
+- **Media queries** still apply.
+  Rules inside `@media (hover: hover)` don't apply on touch devices.
+- **Portals** render outside the copy, so a popover rendered into `document.body` doesn't take on the state.
+- **Shadow DOM** stylesheets aren't rewritten.
+- **`disabled`** and other states that come from props or attributes are not pseudo-classes of this kind.
+  Render the component a second time with the prop set instead.
+- The rewrite is global and stays in place after the block unmounts.
+  It has no effect outside a `<States>` block.
