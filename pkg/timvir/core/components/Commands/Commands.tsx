@@ -96,14 +96,14 @@ const styles = stylex.create({
     borderRadius: 12,
     backgroundColor: "var(--timvir-background-color)",
     color: "var(--timvir-text-color)",
-    boxShadow: "0 16px 48px color-mix(in srgb, var(--timvir-text-color) 24%, transparent)",
+    boxShadow: "0 16px 48px rgb(0 0 0 / 0.24)",
     overflow: "hidden",
     animationName: appear,
     animationDuration: "120ms",
     animationTimingFunction: "ease-out",
 
     "::backdrop": {
-      backgroundColor: "color-mix(in srgb, var(--timvir-text-color) 24%, transparent)",
+      backgroundColor: "transparent",
     },
   },
 });
