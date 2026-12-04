@@ -116,11 +116,7 @@ export function States(props: Props) {
       {states.map((state) => {
         const label = labelOf(state);
         return (
-          <div
-            key={label}
-            data-timvir-b-states-item
-            {...stylex.props(layout === "row" ? styles.rowItem : styles.columnItem)}
-          >
+          <div key={label} data-timvir-b-states-item {...stylex.props(styles.item, layout === "row" && styles.rowItem)}>
             <div data-timvir-b-states-label {...stylex.props(typography.base, styles.label)}>
               {label}
             </div>
@@ -138,8 +134,13 @@ export function States(props: Props) {
 }
 
 const styles = stylex.create({
+  /*
+   * The bottom padding balances the label above the first frame, which
+   * otherwise makes the space above the frames look larger than below.
+   */
   root: {
     margin: 0,
+    paddingBottom: 12,
   },
 
   row: {
@@ -154,21 +155,19 @@ const styles = stylex.create({
     rowGap: 24,
   },
 
+  item: {
+    display: "grid",
+    rowGap: 8,
+  },
+
   /*
    * Labels sit at the top, frames are centered in the remaining height, so
    * labels line up across a line even when the frames differ in height.
    */
   rowItem: {
-    display: "grid",
     gridTemplateRows: "auto 1fr",
-    rowGap: 8,
     justifyItems: "center",
     alignItems: "center",
-  },
-
-  columnItem: {
-    display: "grid",
-    rowGap: 8,
   },
 
   label: {
