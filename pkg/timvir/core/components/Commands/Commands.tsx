@@ -53,6 +53,16 @@ export function Commands(props: CommandsProps) {
       ref={ref}
       aria-label="Search"
       onClose={onClose}
+      onKeyDown={(ev) => {
+        /*
+         * Without preventDefault, Firefox also exits its full screen mode when Escape
+         * closes the dialog.
+         */
+        if (ev.key === "Escape" && !ev.nativeEvent.isComposing) {
+          ev.preventDefault();
+          ev.currentTarget.close();
+        }
+      }}
       onClick={(ev) => {
         if (ev.target === ev.currentTarget) {
           ev.currentTarget.close();
