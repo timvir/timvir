@@ -98,6 +98,15 @@ interface Props extends Omit<React.ComponentProps<typeof Root>, "className" | "s
      * "code", "exhibit" and "viewport"; entries here override them.
      */
     types?: Record<string, SearchResultType>;
+
+    /**
+     * @deprecated Ignored. The search dialog is built in, use `provider` to supply its
+     * results.
+     */
+    Component?: React.ComponentType<{
+      open: boolean;
+      onClose: (ev: React.SyntheticEvent<HTMLElement>) => void;
+    }>;
   };
 
   /**
@@ -203,6 +212,7 @@ export function Page(props: Props) {
           toc={toc}
           search={
             search && {
+              label: search.label,
               open: () => {
                 setState({
                   search: {
@@ -210,7 +220,6 @@ export function Page(props: Props) {
                   },
                 });
               },
-              ...search,
             }
           }
         />
