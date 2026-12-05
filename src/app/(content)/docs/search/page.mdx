@@ -1,44 +1,96 @@
 # Search
 
-Timvir provides hooks for integrating site-wide search functionality. It comes with
-a builtin search based on the Table Of Contents. To use more advanced search providers,
-such as [Algolia], you'll have to write the integration yourself.
+Timvir has a built-in search dialog.
+It lists pages, headings, and blocks (Code, Exhibit, Viewport) that match the query, together with the location where each was found.
 
 To open the search, either:
 
-- Click on the «Quick Find» button in the sidebar, or
-- Press «CMD + P» anywhere on the page.
+- Click on the «Search docs» button in the sidebar, or
+- Press «CMD + K» or «CMD + P» anywhere on the page.
 
-## Builtin Search Provider
+With an empty query, the dialog lists the headings of the current page.
 
-The builtin search provider uses the _Table Of Contents_ as the search index. Because
-of that it is rather limited: you'll only be able search the page URLs and titles,
-but not within the page content.
+## Search Providers
 
-First install the dependency:
-
-```shell
-npm i @timvir/search
-```
-
-Then pass the `search` prop to the `<Page>` component:
+The dialog gets its results from a _search provider_, an object with a single `q` function.
+It receives the query and returns the results, best match first.
 
 ```typescript
-import { defaultSearch, Search } from "@timvir/search";
-import toc from "./toc";
-
-export default function Wrapper({ children }) {
-  return (
-    <Page
-      …
-      search={{
-        Component: (props) => (
-          <Search {...props} {...defaultSearch(toc)} />
-        ),
-      }}
-    />
-  );
+interface SearchProvider {
+  q(query: string, options: { signal: AbortSignal }): Promise<SearchResult[]>;
 }
+```
+
+The `signal` is aborted when the user changes the query before the results arrive.
+
+Pass the provider to the `<Page>` component:
+
+```typescript
+<Page search={{ provider }} … />
+```
+
+Without a provider, Timvir searches the page titles in the table of contents.
+
+## Search Index
+
+To search the content of the pages, build a search index and load it with `indexSearch`.
+The index is loaded when the user searches for the first time, and searched in the browser.
+
+```typescript
+import { indexSearch } from "timvir/search";
+
+const provider = indexSearch({
+  load: () => fetch("/search-index.json").then((res) => res.json()),
+});
+```
+
+The index is a list of documents, each one a page, a section under a heading, or a block:
+
+```json
+{
+  "version": 1,
+  "documents": [
+    {
+      "type": "heading",
+      "title": "Bleed",
+      "path": "/blocks/Exhibit",
+      "anchor": "bleed",
+      "text": ["Use the bleed prop to control how much the checkered background extends…"]
+    }
+  ]
+}
+```
+
+Timvir does not ship tooling to build the index yet.
+This site builds its index from the MDX sources with [`scripts/search-index.ts`](https://github.com/timvir/timvir/blob/main/scripts/search-index.ts), which you can use as a starting point.
+
+## Server-Side Search
+
+A provider can also send the query to an API route, and use any search engine on the server (e.g. [Algolia] or a vector search):
+
+```typescript
+const provider = {
+  q: (query, { signal }) =>
+    fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal }).then((res) => res.json()),
+};
+```
+
+## Result Types
+
+Each result has a `type`.
+The dialog shows the built-in types `page`, `heading`, `code`, `exhibit`, and `viewport` with their own icon and label.
+Providers can return any other type, and configure how it is shown:
+
+```typescript
+<Page
+  search={{
+    provider,
+    types: {
+      token: { label: "Token", icon: <PaletteIcon /> },
+    },
+  }}
+  …
+/>
 ```
 
 [Algolia]: https://www.algolia.com/

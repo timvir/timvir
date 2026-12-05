@@ -2,138 +2,108 @@
 
 import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
-import * as ReactDOM from "react-dom";
+import type { SearchProvider, SearchResultType } from "timvir/search";
 import { typography } from "../../styles";
-import { Dialog } from "./internal";
+import { Palette } from "./internal";
 
-interface Props {
+/**
+ * The underlying DOM element which is rendered by this component.
+ */
+const Root = "dialog";
+
+export interface CommandsProps {
   open: boolean;
   onClose: () => void;
+
+  provider: SearchProvider;
+
+  /**
+   * Icons and labels for result types, merged over the built-in ones.
+   */
+  types?: Record<string, SearchResultType>;
 }
 
-export function Commands(props: Props) {
-  const { open: _open, onClose: _onClose } = props;
+export function Commands(props: CommandsProps) {
+  const { open, onClose, provider, types } = props;
 
-  const [state, setState] = React.useState({
-    /**
-     * If the dialog is visible (even during the closing transition), this
-     * object contains both the container element (a div appended to the end of
-     * the body) and the React Portal (that is returned by this component).
-     */
-    dialog: null as null | {
-      containerElement: HTMLDivElement;
-      reactPortal: React.ReactPortal;
-    },
-  });
+  const ref = React.useRef<HTMLDialogElement>(null);
 
-  function open() {
-    setState({
-      dialog: (() => {
-        if (!state.dialog) {
-          const containerElement = document.createElement("div");
-          document.body.appendChild(containerElement);
-
-          const reactPortal = ReactDOM.createPortal(
-            <div
-              {...stylex.props(typography.base, styles.root)}
-              onClick={(ev) => {
-                if (ev.target === ev.currentTarget) {
-                  _onClose();
-                }
-              }}
-            >
-              <Dialog open onClose={_onClose} />
-            </div>,
-            containerElement,
-          );
-
-          return { containerElement, reactPortal };
-        } else {
-          return {
-            containerElement: state.dialog.containerElement,
-            reactPortal: ReactDOM.createPortal(
-              <div
-                {...stylex.props(typography.base, styles.root)}
-                onClick={(ev) => {
-                  if (ev.target === ev.currentTarget) {
-                    _onClose();
-                  }
-                }}
-              >
-                <Dialog open onClose={_onClose} />
-              </div>,
-              state.dialog.containerElement,
-            ),
-          };
-        }
-      })(),
-    });
-  }
-
-  function close() {
-    setState({
-      dialog: (() => {
-        if (state.dialog) {
-          return {
-            containerElement: state.dialog.containerElement,
-            reactPortal: ReactDOM.createPortal(
-              <div {...stylex.props(typography.base, styles.root)}>
-                <Dialog
-                  onDispose={() => {
-                    setState({
-                      dialog: (() => {
-                        if (!_open && state.dialog) {
-                          document.body.removeChild(state.dialog.containerElement);
-                          return null;
-                        } else {
-                          return state.dialog;
-                        }
-                      })(),
-                    });
-                  }}
-                />
-              </div>,
-              state.dialog.containerElement,
-            ),
-          };
-        } else {
-          return state.dialog;
-        }
-      })(),
-    });
-  }
-
-  /*
-   * Crude body scroll lock when the dialog is open.
-   */
   React.useEffect(() => {
-    if (_open) {
+    const dialog = ref.current;
+    if (!dialog) {
+      return;
+    }
+
+    if (open) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+
       document.body.style.overflow = "hidden";
-
-      open();
-
       return () => {
         document.body.style.overflow = "";
       };
-    } else {
-      close();
+    } else if (dialog.open) {
+      dialog.close();
     }
-  }, [_open]);
+  }, [open]);
 
-  return state.dialog?.reactPortal ?? null;
+  return (
+    <Root
+      ref={ref}
+      aria-label="Search"
+      onClose={onClose}
+      onKeyDown={(ev) => {
+        /*
+         * Without preventDefault, Firefox also exits its full screen mode when Escape
+         * closes the dialog.
+         */
+        if (ev.key === "Escape" && !ev.nativeEvent.isComposing) {
+          ev.preventDefault();
+          ev.currentTarget.close();
+        }
+      }}
+      onClick={(ev) => {
+        if (ev.target === ev.currentTarget) {
+          ev.currentTarget.close();
+        }
+      }}
+      {...stylex.props(typography.base, styles.root)}
+    >
+      {open && <Palette provider={provider} types={types} onNavigate={() => ref.current?.close()} />}
+    </Root>
+  );
 }
+
+const appear = stylex.keyframes({
+  from: {
+    opacity: 0,
+    transform: "scale(0.98)",
+  },
+});
 
 const styles = stylex.create({
   root: {
-    position: "fixed",
-    inset: "0px",
-    display: "flex",
-    zIndex: 900,
-    alignItems: "flex-start",
-    justifyContent: "center",
-    padding: "13vh 16px 16px",
+    width: "calc(100vw - 32px)",
+    maxWidth: 640,
+    maxHeight: "min(560px, calc(100vh - 32px))",
+    marginTop: "12vh",
+    marginBottom: "auto",
+    padding: 0,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "var(--timvir-border-color)",
+    borderRadius: 12,
+    backgroundColor: "var(--timvir-background-color)",
+    color: "var(--timvir-text-color)",
+    boxShadow: "0 16px 48px rgb(0 0 0 / 0.24)",
+    overflow: "hidden",
+    animationName: appear,
+    animationDuration: "120ms",
+    animationTimingFunction: "ease-out",
 
-    fontSize: "16px",
-    lineHeight: 1.725,
+    "::backdrop": {
+      backgroundColor: "transparent",
+    },
   },
 });
