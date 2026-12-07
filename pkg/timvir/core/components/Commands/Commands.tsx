@@ -81,7 +81,7 @@ const styles = stylex.create({
   root: {
     width: "calc(100vw - 32px)",
     maxWidth: 720,
-    maxHeight: "min(560px, calc(100vh - 32px))",
+    maxHeight: "min(560px, calc(88vh - 16px))",
     marginTop: "12vh",
     marginBottom: "auto",
     padding: 0,

@@ -184,17 +184,7 @@ export function Palette(props: PaletteProps) {
                     setActive(index);
                   }
                 }}
-                onClick={(ev) => {
-                  /*
-                   * Screen readers activate a link with a click event, which
-                   * 'pointer-events: none' does not block.
-                   */
-                  if (!settled) {
-                    ev.preventDefault();
-                  } else {
-                    onNavigate();
-                  }
-                }}
+                onClick={onNavigate}
               />
             ))}
           </div>
@@ -227,7 +217,7 @@ const styles = stylex.create({
   root: {
     display: "flex",
     flexDirection: "column",
-    maxHeight: "min(560px, calc(100vh - 32px))",
+    maxHeight: "min(560px, calc(88vh - 16px))",
   },
   prompt: {
     display: "flex",
