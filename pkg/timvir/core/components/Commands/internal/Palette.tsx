@@ -189,19 +189,6 @@ export function Palette(props: PaletteProps) {
           )}
         </div>
       </div>
-
-      <div {...stylex.props(styles.footer)}>
-        <span>
-          <kbd {...stylex.props(styles.kbd)}>↑</kbd>
-          <kbd {...stylex.props(styles.kbd)}>↓</kbd> to navigate
-        </span>
-        <span>
-          <kbd {...stylex.props(styles.kbd)}>↵</kbd> to open
-        </span>
-        <span>
-          <kbd {...stylex.props(styles.kbd)}>esc</kbd> to close
-        </span>
-      </div>
     </Root>
   );
 }
@@ -286,31 +273,5 @@ const styles = stylex.create({
     textAlign: "center",
     fontSize: 14,
     color: "var(--timvir-secondary-text-color)",
-  },
-  footer: {
-    display: "flex",
-    gap: 16,
-    flexShrink: 0,
-    paddingBlock: 10,
-    paddingInline: 16,
-    borderTopWidth: 1,
-    borderTopStyle: "solid",
-    borderTopColor: "var(--timvir-border-color)",
-    fontSize: 12,
-    color: "var(--timvir-secondary-text-color)",
-  },
-  kbd: {
-    display: "inline-block",
-    minWidth: 18,
-    marginRight: 4,
-    paddingInline: 4,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--timvir-border-color)",
-    borderRadius: 4,
-    fontFamily: "inherit",
-    fontSize: 11,
-    lineHeight: "16px",
-    textAlign: "center",
   },
 });
