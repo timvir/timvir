@@ -12,6 +12,20 @@ import { Option } from "./Option";
 const debounceDelay = 60;
 
 /**
+ * How long the results ignore the pointer after they are replaced, so that a click
+ * meant for the previous results does not open a new one.
+ */
+const settleDelay = 150;
+
+interface Response {
+  query: string;
+  status: "ok" | "error";
+  results: SearchResult[];
+}
+
+const initialResponse: Response = { query: "", status: "ok", results: [] };
+
+/**
  * The underlying DOM element which is rendered by this component.
  */
 const Root = "div";
@@ -34,11 +48,8 @@ export function Palette(props: PaletteProps) {
   const id = React.useId();
 
   const [query, setQuery] = React.useState("");
-  const [search, setSearch] = React.useState({
-    status: "idle" as "idle" | "loading" | "error",
-    query: "",
-    results: [] as SearchResult[],
-  });
+  const [response, setResponse] = React.useState(initialResponse);
+  const [settled, setSettled] = React.useState(true);
   const [active, setActive] = React.useState(0);
   const [outline] = React.useState(() => headingsOnPage(pathname));
 
@@ -51,17 +62,18 @@ export function Palette(props: PaletteProps) {
 
     const controller = new AbortController();
     const timeout = setTimeout(() => {
-      setSearch((search) => ({ ...search, status: "loading" }));
       provider.search(trimmedQuery, { signal: controller.signal }).then(
         ({ results }) => {
           if (!controller.signal.aborted) {
-            setSearch({ status: "idle", query: trimmedQuery, results });
+            setResponse({ query: trimmedQuery, status: "ok", results });
+            setSettled(false);
             setActive(0);
           }
         },
         () => {
           if (!controller.signal.aborted) {
-            setSearch({ status: "error", query: trimmedQuery, results: [] });
+            setResponse({ query: trimmedQuery, status: "error", results: [] });
+            setSettled(false);
           }
         },
       );
@@ -73,8 +85,19 @@ export function Palette(props: PaletteProps) {
     };
   }, [provider, trimmedQuery]);
 
-  const items = trimmedQuery ? search.results : outline;
+  React.useEffect(() => {
+    const timeout = setTimeout(() => setSettled(true), settleDelay);
+    return () => clearTimeout(timeout);
+  }, [response]);
+
+  /*
+   * Until the response for the current query arrives, the previous results stay
+   * visible but inert.
+   */
+  const pending = trimmedQuery !== "" && response.query !== trimmedQuery;
+  const items = response.query ? response.results : outline;
   const activeIndex = Math.min(active, items.length - 1);
+  const label = trimmedQuery ? `Results for “${trimmedQuery}”` : "On this page";
   const optionId = (index: number) => `${id}-option-${index}`;
 
   React.useEffect(() => {
@@ -83,10 +106,12 @@ export function Palette(props: PaletteProps) {
     }
   }, [id, activeIndex]);
 
-  const tokens = words(trimmedQuery).map(({ term }) => term);
+  const tokens = words(response.query).map(({ term }) => term);
 
   function onKeyDown(ev: React.KeyboardEvent<HTMLInputElement>) {
-    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    if (pending && (ev.key === "ArrowDown" || ev.key === "ArrowUp" || ev.key === "Enter")) {
+      ev.preventDefault();
+    } else if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
       ev.preventDefault();
       if (items.length > 0) {
         const step = ev.key === "ArrowDown" ? 1 : -1;
@@ -123,43 +148,46 @@ export function Palette(props: PaletteProps) {
           value={query}
           onChange={(ev) => {
             setQuery(ev.currentTarget.value);
+            if (!ev.currentTarget.value.trim()) {
+              setResponse(initialResponse);
+            }
           }}
           onKeyDown={onKeyDown}
         />
       </div>
 
       <div {...stylex.props(styles.body)}>
-        <div {...stylex.props(styles.sectionLabel)}>{trimmedQuery ? "Results" : "On this page"}</div>
+        <div {...stylex.props(styles.sectionLabel)}>{label}</div>
 
-        <div id={`${id}-listbox`} role="listbox" aria-label={trimmedQuery ? "Results" : "On this page"}>
-          {items.map((result, index) => (
-            <Option
-              key={`${result.url}#${index}`}
-              id={optionId(index)}
-              result={result}
-              tokens={tokens}
-              selected={index === activeIndex}
-              onMouseMove={() => {
-                if (index !== activeIndex) {
-                  setActive(index);
-                }
-              }}
-              onClick={onNavigate}
-            />
-          ))}
-        </div>
-
-        {items.length === 0 && (
-          <div {...stylex.props(styles.empty)}>
-            {!trimmedQuery
-              ? "No headings on this page."
-              : search.status === "error"
-                ? "Search is unavailable."
-                : search.status === "loading" || search.query !== trimmedQuery
-                  ? "Searching…"
-                  : `No results for “${trimmedQuery}”.`}
+        <div {...stylex.props(styles.results, pending && styles.pending, (pending || !settled) && styles.inert)}>
+          <div id={`${id}-listbox`} role="listbox" aria-label={label} aria-busy={pending}>
+            {items.map((result, index) => (
+              <Option
+                key={`${result.url}#${index}`}
+                id={optionId(index)}
+                result={result}
+                tokens={tokens}
+                selected={index === activeIndex}
+                onMouseMove={() => {
+                  if (index !== activeIndex) {
+                    setActive(index);
+                  }
+                }}
+                onClick={onNavigate}
+              />
+            ))}
           </div>
-        )}
+
+          {items.length === 0 && (
+            <div {...stylex.props(styles.empty)}>
+              {!response.query
+                ? "No headings on this page."
+                : response.status === "error"
+                  ? "Search is unavailable."
+                  : "No results."}
+            </div>
+          )}
+        </div>
       </div>
 
       <div {...stylex.props(styles.footer)}>
@@ -237,6 +265,21 @@ const styles = stylex.create({
     fontSize: 12,
     fontWeight: 500,
     color: "var(--timvir-secondary-text-color)",
+  },
+  results: {
+    transitionProperty: "opacity",
+    transitionDuration: "150ms",
+    transitionTimingFunction: "ease-out",
+  },
+  pending: {
+    opacity: 0.5,
+    /*
+     * Fast responses replace the results before they fade, so they do not flicker.
+     */
+    transitionDelay: "100ms",
+  },
+  inert: {
+    pointerEvents: "none",
   },
   empty: {
     paddingBlock: 24,
