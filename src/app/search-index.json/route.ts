@@ -9,12 +9,13 @@ import { visit } from "unist-util-visit";
 
 /*
  * Builds the search index of the Timvir documentation site from the MDX sources.
- * Timvir does not ship this script; it is an experiment of how such an index can be
- * built, run before `next dev` and `next build`.
+ * Timvir does not ship this route; it is an experiment of how such an index can be
+ * built. `next build` prerenders it, so the MDX sources need not be deployed.
  */
 
-const appDir = "src/app/(content)";
-const output = "public/search-index.json";
+export const dynamic = "force-static";
+
+const appDir = path.join(process.cwd(), "src/app/(content)");
 
 /**
  * Blocks that are indexed, and the attribute whose value is their title. The value
@@ -29,12 +30,12 @@ const blocks: Record<string, { type: string; attribute: string }> = {
   Viewport: { type: "viewport", attribute: "src" },
 };
 
-const documents = pages().flatMap(({ route, file }) => indexPage(route, file));
-const index: SearchIndex = { version: 1, documents };
+export function GET() {
+  const documents = pages().flatMap(({ route, file }) => indexPage(route, file));
+  const index: SearchIndex = { version: 1, documents };
 
-fs.writeFileSync(output, JSON.stringify(index));
-console.log(`Wrote ${documents.length} documents to ${output}`);
-
+  return Response.json(index);
+}
 /**
  * The MDX file of each route: either a `page.mdx`, or a `page.tsx` that renders an
  * imported MDX file. Dynamic routes are skipped.

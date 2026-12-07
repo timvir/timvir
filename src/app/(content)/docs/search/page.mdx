@@ -71,7 +71,7 @@ const provider = {
 };
 ```
 
-This site searches a search index in the browser, which it builds from the MDX sources with [`scripts/search-index.ts`](https://github.com/timvir/timvir/blob/main/scripts/search-index.ts).
+This site searches a search index in the browser, which it builds from the MDX sources with a [route handler](https://github.com/timvir/timvir/blob/main/src/app/search-index.json/route.ts) that `next build` prerenders.
 That search provider is not part of the `timvir` package yet.
 
 ## Icons

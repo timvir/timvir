@@ -10,7 +10,7 @@ import toc from "../../timvir/toc";
 
 const search: React.ComponentPropsWithoutRef<typeof Page>["search"] = {
   /*
-   * Built by scripts/search-index.ts before `next dev` and `next build`.
+   * Built by src/app/search-index.json/route.ts.
    */
   provider: indexSearch({
     load: async () => {
