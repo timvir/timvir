@@ -20,7 +20,8 @@ export function Search(_props: SearchProps) {
 }
 
 /**
- * @deprecated Use `tocSearch` as the `search.provider` of `<Page>`.
+ * @deprecated Omit `search.provider` of `<Page>`, it searches the table of contents by
+ * default.
  */
 export function defaultSearch(toc: readonly Node[]) {
   return {

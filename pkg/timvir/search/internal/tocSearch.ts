@@ -1,6 +1,7 @@
-import type { Node } from "../core/components/Page/types";
-import { createEngine, type SearchDocument } from "./internal";
-import type { SearchProvider } from "./types";
+import type { Node } from "../../core/components/Page/types";
+import type { SearchProvider } from "../types";
+import { createEngine } from "./engine";
+import type { SearchDocument } from "./types";
 
 /**
  * Searches the labels and paths of the pages in the table of contents.
