@@ -11,7 +11,7 @@ export interface SearchDocument {
   title: string;
 
   /**
-   * Becomes `SearchResultItem.context`.
+   * Becomes `SearchResult.context`.
    */
   context: string[];
 

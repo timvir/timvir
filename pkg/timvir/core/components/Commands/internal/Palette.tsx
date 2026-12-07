@@ -3,19 +3,11 @@
 import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
 import { useContext } from "timvir/context";
-import type { SearchProvider, SearchResultItem, SearchResultType } from "timvir/search";
+import type { SearchProvider, SearchResult } from "timvir/search";
 import * as Icons from "../../../../icons";
-import { words } from "../../../../search/internal";
+import { icons, words } from "../../../../search/internal";
 import { typography } from "../../../styles";
 import { Option } from "./Option";
-
-const builtinTypes: Record<string, SearchResultType> = {
-  page: { label: "Page", icon: <Icons.FileText width={16} height={16} /> },
-  heading: { label: "Heading", icon: <Icons.Hash width={16} height={16} /> },
-  code: { label: "Code", icon: <Icons.Code width={16} height={16} /> },
-  exhibit: { label: "Exhibit", icon: <Icons.Image width={16} height={16} /> },
-  viewport: { label: "Viewport", icon: <Icons.Monitor width={16} height={16} /> },
-};
 
 const debounceDelay = 60;
 
@@ -26,7 +18,6 @@ const Root = "div";
 
 export interface PaletteProps {
   provider: SearchProvider;
-  types?: Record<string, SearchResultType>;
 
   /**
    * Called when the user follows a result.
@@ -35,7 +26,7 @@ export interface PaletteProps {
 }
 
 export function Palette(props: PaletteProps) {
-  const { provider, types, onNavigate } = props;
+  const { provider, onNavigate } = props;
 
   const { navigation } = useContext();
   const pathname = navigation.usePathname();
@@ -46,7 +37,7 @@ export function Palette(props: PaletteProps) {
   const [search, setSearch] = React.useState({
     status: "idle" as "idle" | "loading" | "error",
     query: "",
-    results: [] as SearchResultItem[],
+    results: [] as SearchResult[],
   });
   const [active, setActive] = React.useState(0);
   const [outline] = React.useState(() => headingsOnPage(pathname));
@@ -146,7 +137,6 @@ export function Palette(props: PaletteProps) {
               key={`${result.url}#${index}`}
               id={optionId(index)}
               result={result}
-              type={types?.[result.type] ?? builtinTypes[result.type]}
               tokens={tokens}
               selected={index === activeIndex}
               onMouseMove={() => {
@@ -188,12 +178,12 @@ export function Palette(props: PaletteProps) {
   );
 }
 
-function headingsOnPage(pathname: string): SearchResultItem[] {
+function headingsOnPage(pathname: string): SearchResult[] {
   return [...document.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id], h4[id]")].map((heading) => ({
-    type: "heading",
     url: `${pathname}#${encodeURIComponent(heading.id)}`,
     context: [],
     text: heading.textContent ?? "",
+    icon: icons.heading,
   }));
 }
 

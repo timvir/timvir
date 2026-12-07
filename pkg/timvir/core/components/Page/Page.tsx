@@ -5,7 +5,7 @@ import * as React from "react";
 import * as builtins from "timvir/builtins";
 import { makeBus } from "timvir/bus";
 import { Provider, type Value } from "timvir/context";
-import { type SearchProvider, type SearchResultType, tocSearch } from "timvir/search";
+import { type SearchProvider, tocSearch } from "timvir/search";
 import { layoutStyles } from "../../layout";
 import { Commands } from "../Commands";
 import { NavigationFooter } from "../NavigationFooter";
@@ -92,12 +92,6 @@ interface Props extends Omit<React.ComponentProps<typeof Root>, "className" | "s
      * @defaultValue a provider that searches the page titles in the table of contents
      */
     provider?: SearchProvider;
-
-    /**
-     * Icons and labels for result types. Built-in types are "page", "heading",
-     * "code", "exhibit" and "viewport"; entries here override them.
-     */
-    types?: Record<string, SearchResultType>;
 
     /**
      * @deprecated Ignored. The search dialog is built in, use `provider` to supply its
@@ -238,7 +232,6 @@ export function Page(props: Props) {
       <Commands
         open={state.search.open}
         provider={searchProvider}
-        types={search?.types}
         onClose={() => {
           setState({
             search: {

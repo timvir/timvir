@@ -2,7 +2,7 @@
 
 import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
-import type { SearchProvider, SearchResultType } from "timvir/search";
+import type { SearchProvider } from "timvir/search";
 import { typography } from "../../styles";
 import { Palette } from "./internal";
 
@@ -16,15 +16,10 @@ export interface CommandsProps {
   onClose: () => void;
 
   provider: SearchProvider;
-
-  /**
-   * Icons and labels for result types, merged over the built-in ones.
-   */
-  types?: Record<string, SearchResultType>;
 }
 
 export function Commands(props: CommandsProps) {
-  const { open, onClose, provider, types } = props;
+  const { open, onClose, provider } = props;
 
   const ref = React.useRef<HTMLDialogElement>(null);
 
@@ -70,7 +65,7 @@ export function Commands(props: CommandsProps) {
       }}
       {...stylex.props(typography.base, styles.root)}
     >
-      {open && <Palette provider={provider} types={types} onNavigate={() => ref.current?.close()} />}
+      {open && <Palette provider={provider} onNavigate={() => ref.current?.close()} />}
     </Root>
   );
 }

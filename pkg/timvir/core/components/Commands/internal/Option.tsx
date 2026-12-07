@@ -3,14 +3,12 @@
 import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
 import { useContext } from "timvir/context";
-import type { SearchResultItem, SearchResultType } from "timvir/search";
-import * as Icons from "../../../../icons";
+import type { SearchResult } from "timvir/search";
 import { similarity, words } from "../../../../search/internal";
 
 export interface OptionProps {
   id: string;
-  result: SearchResultItem;
-  type?: SearchResultType;
+  result: SearchResult;
   tokens: string[];
   selected: boolean;
 
@@ -19,7 +17,7 @@ export interface OptionProps {
 }
 
 export function Option(props: OptionProps) {
-  const { id, result, type, tokens, selected, onMouseMove, onClick } = props;
+  const { id, result, tokens, selected, onMouseMove, onClick } = props;
 
   const { navigation } = useContext();
 
@@ -42,9 +40,7 @@ export function Option(props: OptionProps) {
       onClick={onClick}
       {...stylex.props(styles.option, selected && styles.selected)}
     >
-      <span role="img" aria-label={type?.label ?? result.type} {...stylex.props(styles.icon)}>
-        {type?.icon ?? <Icons.ChevronsRight width={16} height={16} />}
-      </span>
+      <span {...stylex.props(styles.icon)}>{result.icon}</span>
       <span {...stylex.props(styles.line)}>
         {result.context.length > 0 && (
           <span {...stylex.props(styles.context)}>
@@ -109,6 +105,9 @@ const styles = stylex.create({
   icon: {
     display: "flex",
     flexShrink: 0,
+    width: 16,
+    height: 16,
+    overflow: "hidden",
     color: "var(--timvir-secondary-text-color)",
   },
   line: {

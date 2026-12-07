@@ -4,23 +4,17 @@ export interface SearchProvider {
   /**
    * The signal is aborted when the query changes before the promise settles.
    */
-  search(query: string, options: { signal: AbortSignal }): Promise<SearchResult>;
+  search(query: string, options: { signal: AbortSignal }): Promise<SearchResponse>;
 }
 
-export interface SearchResult {
+export interface SearchResponse {
   /**
    * Best match first. The command palette shows them in this order.
    */
-  results: SearchResultItem[];
+  results: SearchResult[];
 }
 
-export interface SearchResultItem {
-  /**
-   * The kind of thing that was found, e.g. "page", "heading" or "exhibit". Any string
-   * is accepted; the command palette uses it to look up the icon and label.
-   */
-  type: string;
-
+export interface SearchResult {
   /**
    * A valid URL, relative or absolute. It may include a hash with an element id and a
    * text fragment (`#id:~:text=…`) for the browser to scroll to.
@@ -39,12 +33,12 @@ export interface SearchResultItem {
    * of a paragraph. Ideally it contains the words that match the query.
    */
   text: string;
-}
 
-/**
- * How the command palette presents results of one `SearchResultItem.type`.
- */
-export interface SearchResultType {
-  label: string;
+  /**
+   * Shows what kind of thing the result is. It is rendered in a 16×16 px box, with
+   * `currentColor` set to the secondary text color. Give it an accessible name (e.g.
+   * `role="img"` and `aria-label="Heading"` on an SVG), which screen readers announce
+   * before the text.
+   */
   icon?: React.ReactNode;
 }

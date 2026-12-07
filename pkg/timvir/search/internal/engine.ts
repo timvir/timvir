@@ -1,4 +1,5 @@
-import type { SearchResultItem } from "../types";
+import type { SearchResult } from "../types";
+import { icons } from "./icons";
 import { similarity, words } from "./text";
 import type { SearchDocument } from "./types";
 
@@ -50,7 +51,7 @@ export function createEngine(documents: readonly SearchDocument[]) {
     }
   });
 
-  function search(query: string): SearchResultItem[] {
+  function search(query: string): SearchResult[] {
     const tokens = [...new Set(words(query).map(({ term }) => term))];
     if (tokens.length === 0) {
       return [];
@@ -108,12 +109,12 @@ export function createEngine(documents: readonly SearchDocument[]) {
   return { search };
 }
 
-function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<string>): SearchResultItem {
+function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<string>): SearchResult {
   const { type, title, context, path, anchor } = document;
 
   const titleTerms = words(title).map(({ term }) => term);
   if (tokens.every((token) => titleTerms.some((term) => similarity(token, term) > 0))) {
-    return { type, url: url(path, anchor, document.textFragment), context, text: title };
+    return { url: url(path, anchor, document.textFragment), context, text: title, icon: icons[type] };
   }
 
   for (const paragraph of document.text ?? []) {
@@ -131,14 +132,14 @@ function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<
     }
 
     return {
-      type,
       url: url(path, anchor, paragraph.slice(ws[i].start, ws[Math.min(ws.length - 1, i + fragmentWords - 1)].end)),
       context: [...context, title],
       text: `${start > 0 ? "…" : ""}${paragraph.slice(start, end)}${end < paragraph.length ? "…" : ""}`,
+      icon: icons[type],
     };
   }
 
-  return { type, url: url(path, anchor), context, text: title };
+  return { url: url(path, anchor), context, text: title, icon: icons[type] };
 }
 
 function url(path: string, anchor?: string, textFragment?: string): string {
