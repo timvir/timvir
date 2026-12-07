@@ -6,7 +6,6 @@ import { toString as mdastToString } from "mdast-util-to-string";
 import { mdxjs } from "micromark-extension-mdxjs";
 import type { SearchDocument, SearchIndex } from "timvir/search/internal";
 import { SKIP, visit } from "unist-util-visit";
-import { anchorize } from "../pkg/timvir/builtins/anchorize.ts";
 
 /*
  * Builds the search index of the Timvir documentation site from the MDX sources.
@@ -126,4 +125,15 @@ function indexPage(route: string, file: string): SearchDocument[] {
 
 function clean(text: string): string {
   return text.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Must match `anchorize` in pkg/timvir/builtins/anchorize.ts, which generates the `id`
+ * of the headings on the page.
+ */
+function anchorize(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[ _]+/g, "-")
+    .replace(/[!:^*./\\]/g, "");
 }
