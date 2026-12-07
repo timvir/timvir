@@ -5,7 +5,7 @@ import { mdxFromMarkdown } from "mdast-util-mdx";
 import { toString as mdastToString } from "mdast-util-to-string";
 import { mdxjs } from "micromark-extension-mdxjs";
 import type { SearchDocument, SearchIndex } from "timvir/search/internal";
-import { SKIP, visit } from "unist-util-visit";
+import { visit } from "unist-util-visit";
 
 /*
  * Builds the search index of the Timvir documentation site from the MDX sources.
@@ -113,10 +113,12 @@ function indexPage(route: string, file: string): SearchDocument[] {
         if (text) {
           section.text?.push(text);
         }
-        return SKIP;
       }
 
-      if (n.type === "mdxJsxFlowElement" && n.name && n.name in blocks) {
+      /*
+       * A block written on a single line is parsed as a text element inside a paragraph.
+       */
+      if ((n.type === "mdxJsxFlowElement" || n.type === "mdxJsxTextElement") && n.name && n.name in blocks) {
         const block = blocks[n.name];
         const title = n.attributes.find((a) => a.type === "mdxJsxAttribute" && a.name === block.attribute)?.value;
         if (typeof title === "string") {
