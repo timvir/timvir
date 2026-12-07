@@ -35,10 +35,10 @@ export interface SearchResult {
   text: string;
 
   /**
-   * Shows what kind of thing the result is. It is rendered in a 16×16 px box, with
-   * `currentColor` set to the secondary text color. Give it an accessible name (e.g.
-   * `role="img"` and `aria-label="Heading"` on an SVG), which screen readers announce
-   * before the text.
+   * Shows what kind of thing the result is. Use a 16×16 px icon that draws with
+   * `currentColor`, so it matches the size and color of the built-in icons. Give it an
+   * accessible name (e.g. `role="img"` and `aria-label="Heading"` on an SVG), which
+   * screen readers announce before the text.
    */
   icon?: React.ReactNode;
 }

@@ -105,9 +105,7 @@ const styles = stylex.create({
   icon: {
     display: "flex",
     flexShrink: 0,
-    width: 16,
-    height: 16,
-    overflow: "hidden",
+    minWidth: 16,
     color: "var(--timvir-secondary-text-color)",
   },
   line: {
