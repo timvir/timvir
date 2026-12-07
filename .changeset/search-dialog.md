@@ -2,9 +2,8 @@
 "timvir": minor
 ---
 
-Rebuild the search dialog and make its results configurable.
+Customize what the search dialog finds
 
-- The dialog follows the theme, supports keyboard navigation, and links to the heading or text where a result was found. With an empty query it lists the headings of the current page.
-- `Page` takes a `search.provider` (a `SearchProvider`). Without a provider, the dialog searches the page titles in the table of contents.
-- `timvir/search` exports the `SearchProvider`, `SearchResponse` and `SearchResult` interfaces.
-- Deprecated `search.Component` of `Page`, and `Search` and `defaultSearch` of `timvir/search`. They have no effect, and will be removed in the next major release.
+The search dialog has a new look and is easier to customize.
+You can now plug in your own search, so readers find not only pages but also the sections, examples, and passages within them, and land right where the match is.
+Without any setup, the dialog searches the page titles as before.
