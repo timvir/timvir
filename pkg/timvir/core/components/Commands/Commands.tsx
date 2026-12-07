@@ -85,7 +85,7 @@ const appear = stylex.keyframes({
 const styles = stylex.create({
   root: {
     width: "calc(100vw - 32px)",
-    maxWidth: 640,
+    maxWidth: 720,
     maxHeight: "min(560px, calc(100vh - 32px))",
     marginTop: "12vh",
     marginBottom: "auto",

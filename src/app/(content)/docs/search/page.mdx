@@ -27,14 +27,18 @@ interface SearchResult {
 
 interface SearchResultItem {
   type: string;
-  title: string;
   url: string;
-  snippet?: string;
+  context: string[];
+  text: string;
 }
 ```
 
 The `signal` is aborted when the user changes the query before the results arrive.
 The dialog does not call the provider while the query is empty.
+
+Each item is shown on one line: the icon of its `type`, then the `context` labels, then the `text`.
+The `context` says where the result is, e.g. the title of the page and the heading of the section, and is empty for a page.
+The `text` is the result itself, e.g. a heading, a caption, or an excerpt of a paragraph that contains the query.
 
 The `url` of an item must be a valid URL, relative or absolute.
 To link to a spot on the page, it can include a hash with the `id` of an element, and a [text fragment] (`#id:~:text=…`) that the browser highlights.
@@ -62,7 +66,8 @@ That search provider is not part of the `timvir` package yet.
 ## Result Types
 
 Each result has a `type`.
-The dialog shows the built-in types `page`, `heading`, `code`, `exhibit`, and `viewport` with their own icon and label.
+The dialog has an icon for the built-in types `page`, `heading`, `code`, `exhibit`, and `viewport`.
+The label of a type is not shown, screen readers announce it instead.
 Providers can return any other type, and configure how it is shown:
 
 ```typescript

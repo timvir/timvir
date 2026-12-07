@@ -1,7 +1,7 @@
 "use client";
 
 import * as stylex from "@stylexjs/stylex";
-import type * as React from "react";
+import * as React from "react";
 import { useContext } from "timvir/context";
 import type { SearchResultItem, SearchResultType } from "timvir/search";
 import * as Icons from "../../../../icons";
@@ -11,21 +11,15 @@ export interface OptionProps {
   id: string;
   result: SearchResultItem;
   type?: SearchResultType;
-  breadcrumb: string[];
   tokens: string[];
   selected: boolean;
-
-  /**
-   * Draws a line that separates the option from the one above.
-   */
-  divider: boolean;
 
   onMouseMove: () => void;
   onClick: () => void;
 }
 
 export function Option(props: OptionProps) {
-  const { id, result, type, breadcrumb, tokens, selected, divider, onMouseMove, onClick } = props;
+  const { id, result, type, tokens, selected, onMouseMove, onClick } = props;
 
   const { navigation } = useContext();
 
@@ -35,10 +29,7 @@ export function Option(props: OptionProps) {
    * anchor, at the cost of a full page load.
    */
   const target = new URL(result.url, window.location.href);
-  const sameOrigin = target.origin === window.location.origin;
-  const Link = sameOrigin && !target.hash.includes(":~:") ? navigation.Link : "a";
-  const location =
-    breadcrumb.length > 0 ? breadcrumb.join(" › ") : sameOrigin ? target.pathname : `${target.host}${target.pathname}`;
+  const Link = target.origin === window.location.origin && !target.hash.includes(":~:") ? navigation.Link : "a";
 
   return (
     <Link
@@ -49,15 +40,26 @@ export function Option(props: OptionProps) {
       tabIndex={-1}
       onMouseMove={onMouseMove}
       onClick={onClick}
-      {...stylex.props(styles.option, divider && styles.optionDivider, selected && styles.optionSelected)}
+      {...stylex.props(styles.option, selected && styles.selected)}
     >
-      <span {...stylex.props(styles.optionIcon)}>{type?.icon ?? <Icons.ChevronsRight width={16} height={16} />}</span>
-      <span {...stylex.props(styles.optionText)}>
-        <span {...stylex.props(styles.optionTitle)}>{highlight(result.title, tokens)}</span>
-        <span {...stylex.props(styles.optionMeta)}>{location}</span>
-        {result.snippet && <span {...stylex.props(styles.optionSnippet)}>{highlight(result.snippet, tokens)}</span>}
+      <span role="img" aria-label={type?.label ?? result.type} {...stylex.props(styles.icon)}>
+        {type?.icon ?? <Icons.ChevronsRight width={16} height={16} />}
       </span>
-      <span {...stylex.props(styles.optionType)}>{type?.label ?? result.type}</span>
+      <span {...stylex.props(styles.line)}>
+        {result.context.length > 0 && (
+          <span {...stylex.props(styles.context)}>
+            {result.context.map((label, index) => (
+              <React.Fragment key={index}>
+                <span {...stylex.props(styles.label)}>{highlight(label, tokens)}</span>
+                <span aria-hidden {...stylex.props(styles.separator)}>
+                  ›
+                </span>
+              </React.Fragment>
+            ))}
+          </span>
+        )}
+        <span {...stylex.props(styles.text)}>{highlight(result.text, tokens)}</span>
+      </span>
     </Link>
   );
 }
@@ -88,85 +90,58 @@ function highlight(text: string, tokens: string[]): React.ReactNode {
 const styles = stylex.create({
   option: {
     display: "flex",
-    alignItems: "flex-start",
-    gap: 12,
-    paddingBlock: 10,
-    paddingInline: 10,
+    alignItems: "center",
+    gap: 10,
+    paddingBlock: 9,
+    paddingInline: 12,
     borderRadius: 8,
     color: "inherit",
     textDecoration: "none",
+    fontSize: 14,
+    lineHeight: "22px",
+    whiteSpace: "nowrap",
     cursor: "pointer",
     scrollMarginBlock: 8,
   },
-  optionDivider: {
-    position: "relative",
-
-    "::before": {
-      content: '""',
-      position: "absolute",
-      top: 0,
-      left: 38,
-      right: 10,
-      height: 1,
-      backgroundColor: "var(--timvir-border-color)",
-    },
-  },
-  optionSelected: {
+  selected: {
     backgroundColor: "var(--timvir-sidebar-highlight-color)",
   },
-  optionIcon: {
+  icon: {
     display: "flex",
     flexShrink: 0,
-    width: 16,
-    height: 22,
-    alignItems: "center",
     color: "var(--timvir-secondary-text-color)",
   },
-  optionText: {
+  line: {
     display: "flex",
-    flexDirection: "column",
     flexGrow: 1,
     minWidth: 0,
   },
-  optionTitle: {
-    fontSize: 15,
-    lineHeight: "22px",
-    fontWeight: 500,
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-  },
-  optionMeta: {
-    fontSize: 12,
-    lineHeight: "18px",
-    color: "var(--timvir-secondary-text-color)",
-    overflow: "hidden",
-    textOverflow: "ellipsis",
-    whiteSpace: "nowrap",
-  },
-  optionSnippet: {
-    marginTop: 6,
-    paddingLeft: 10,
-    borderLeftWidth: 2,
-    borderLeftStyle: "solid",
-    borderLeftColor: "var(--timvir-border-color)",
-    fontSize: 13,
-    lineHeight: "19px",
-    color: "var(--timvir-secondary-text-color)",
-    display: "-webkit-box",
-    WebkitBoxOrient: "vertical",
-    WebkitLineClamp: 2,
-    overflow: "hidden",
-  },
-  optionType: {
+  context: {
+    display: "flex",
     flexShrink: 0,
-    fontSize: 12,
-    lineHeight: "22px",
+    maxWidth: "50%",
+    overflow: "hidden",
     color: "var(--timvir-secondary-text-color)",
+  },
+  label: {
+    minWidth: 0,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
+  separator: {
+    flexShrink: 0,
+    paddingInline: 6,
+  },
+  text: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
   },
   mark: {
-    backgroundColor: "var(--timvir-highlight-background-color)",
-    color: "inherit",
-    borderRadius: 2,
+    backgroundColor: "transparent",
+    color: "var(--timvir-text-color)",
+    fontWeight: 600,
   },
 });

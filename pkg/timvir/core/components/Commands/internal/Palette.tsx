@@ -7,7 +7,6 @@ import type { SearchProvider, SearchResultItem, SearchResultType } from "timvir/
 import * as Icons from "../../../../icons";
 import { words } from "../../../../search/internal";
 import { typography } from "../../../styles";
-import type { Node } from "../../Page/types";
 import { Option } from "./Option";
 
 const builtinTypes: Record<string, SearchResultType> = {
@@ -38,7 +37,7 @@ export interface PaletteProps {
 export function Palette(props: PaletteProps) {
   const { provider, types, onNavigate } = props;
 
-  const { navigation, toc } = useContext();
+  const { navigation } = useContext();
   const pathname = navigation.usePathname();
 
   const id = React.useId();
@@ -148,10 +147,8 @@ export function Palette(props: PaletteProps) {
               id={optionId(index)}
               result={result}
               type={types?.[result.type] ?? builtinTypes[result.type]}
-              breadcrumb={breadcrumb(toc, result.url)}
               tokens={tokens}
               selected={index === activeIndex}
-              divider={index > 0 && index !== activeIndex && index - 1 !== activeIndex}
               onMouseMove={() => {
                 if (index !== activeIndex) {
                   setActive(index);
@@ -191,31 +188,12 @@ export function Palette(props: PaletteProps) {
   );
 }
 
-function breadcrumb(toc: readonly Node[], url: string): string[] {
-  const target = new URL(url, window.location.href);
-  return target.origin === window.location.origin ? trail(toc, target.pathname) : [];
-}
-
-function trail(toc: readonly Node[], path: string): string[] {
-  for (const node of toc) {
-    if (node.path === path) {
-      return [node.label];
-    }
-
-    const rest = trail(node.children ?? [], path);
-    if (rest.length > 0) {
-      return [node.label, ...rest];
-    }
-  }
-
-  return [];
-}
-
 function headingsOnPage(pathname: string): SearchResultItem[] {
   return [...document.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id], h4[id]")].map((heading) => ({
     type: "heading",
-    title: heading.textContent ?? "",
     url: `${pathname}#${encodeURIComponent(heading.id)}`,
+    context: [],
+    text: heading.textContent ?? "",
   }));
 }
 

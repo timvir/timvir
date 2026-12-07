@@ -74,9 +74,15 @@ function indexPage(route: string, file: string): SearchDocument[] {
     mdastExtensions: [mdxFromMarkdown()],
   });
 
-  const page: SearchDocument = { type: "page", title: route, path: route, text: [] };
+  const page: SearchDocument = { type: "page", title: route, context: [], path: route, text: [] };
   const documents = [page];
   let section = page;
+
+  /*
+   * The document of the section that each block is in. Contexts are filled in at the
+   * end, once the title of the page is known.
+   */
+  const sections = new Map<SearchDocument, SearchDocument>();
 
   for (const node of tree.children) {
     if (node.type === "heading") {
@@ -96,7 +102,7 @@ function indexPage(route: string, file: string): SearchDocument[] {
       const [child] = node.children;
       const anchor = node.children.length === 1 && child.type === "text" ? anchorize(child.value) : undefined;
 
-      section = { type: "heading", title, path: route, anchor, text: [] };
+      section = { type: "heading", title, context: [], path: route, anchor, text: [] };
       documents.push(section);
       continue;
     }
@@ -114,10 +120,28 @@ function indexPage(route: string, file: string): SearchDocument[] {
         const block = blocks[n.name];
         const title = n.attributes.find((a) => a.type === "mdxJsxAttribute" && a.name === block.attribute)?.value;
         if (typeof title === "string") {
-          documents.push({ type: block.type, title, path: route, anchor: section.anchor, textFragment: title });
+          const document = {
+            type: block.type,
+            title,
+            context: [],
+            path: route,
+            anchor: section.anchor,
+            textFragment: title,
+          };
+          sections.set(document, section);
+          documents.push(document);
         }
       }
     });
+  }
+
+  for (const document of documents) {
+    if (document === page) {
+      continue;
+    }
+
+    const section = sections.get(document);
+    document.context = section && section !== page ? [page.title, section.title] : [page.title];
   }
 
   return documents.map(({ text, ...document }) => (text?.length ? { ...document, text } : document));

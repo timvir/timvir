@@ -11,6 +11,11 @@ export interface SearchDocument {
   title: string;
 
   /**
+   * Becomes `SearchResultItem.context`.
+   */
+  context: string[];
+
+  /**
    * Path of the page that contains the document, without a hash.
    */
   path: string;

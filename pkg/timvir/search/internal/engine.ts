@@ -109,11 +109,11 @@ export function createEngine(documents: readonly SearchDocument[]) {
 }
 
 function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<string>): SearchResultItem {
-  const { type, title, path, anchor } = document;
+  const { type, title, context, path, anchor } = document;
 
   const titleTerms = words(title).map(({ term }) => term);
   if (tokens.every((token) => titleTerms.some((term) => similarity(token, term) > 0))) {
-    return { type, title, url: url(path, anchor, document.textFragment) };
+    return { type, url: url(path, anchor, document.textFragment), context, text: title };
   }
 
   for (const paragraph of document.text ?? []) {
@@ -132,13 +132,13 @@ function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<
 
     return {
       type,
-      title,
       url: url(path, anchor, paragraph.slice(ws[i].start, ws[Math.min(ws.length - 1, i + fragmentWords - 1)].end)),
-      snippet: `${start > 0 ? "…" : ""}${paragraph.slice(start, end)}${end < paragraph.length ? "…" : ""}`,
+      context: [...context, title],
+      text: `${start > 0 ? "…" : ""}${paragraph.slice(start, end)}${end < paragraph.length ? "…" : ""}`,
     };
   }
 
-  return { type, title, url: url(path, anchor) };
+  return { type, url: url(path, anchor), context, text: title };
 }
 
 function url(path: string, anchor?: string, textFragment?: string): string {

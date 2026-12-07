@@ -17,7 +17,7 @@ export function tocSearch(toc: readonly Node[]): SearchProvider {
 
 function documents(node: Node): SearchDocument[] {
   return [
-    ...(node.path ? [{ type: "page", title: node.label, path: node.path }] : []),
+    ...(node.path ? [{ type: "page", title: node.label, context: [], path: node.path }] : []),
     ...(node.children ?? []).flatMap(documents),
   ];
 }

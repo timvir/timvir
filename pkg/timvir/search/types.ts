@@ -21,8 +21,6 @@ export interface SearchResultItem {
    */
   type: string;
 
-  title: string;
-
   /**
    * A valid URL, relative or absolute. It may include a hash with an element id and a
    * text fragment (`#id:~:text=…`) for the browser to scroll to.
@@ -30,9 +28,17 @@ export interface SearchResultItem {
   url: string;
 
   /**
-   * An excerpt of the text that matched the query.
+   * Short labels of where the result is, outermost first, e.g. the title of the page
+   * and the heading of the section. Empty for a result that stands on its own, such
+   * as a page.
    */
-  snippet?: string;
+  context: string[];
+
+  /**
+   * The result itself, e.g. the title of a page, a heading, a caption, or an excerpt
+   * of a paragraph. Ideally it contains the words that match the query.
+   */
+  text: string;
 }
 
 /**
