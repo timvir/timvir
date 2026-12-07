@@ -27,14 +27,14 @@ importers:
         specifier: ^0.19.2
         version: 0.19.2
       '@stylexswc/nextjs-plugin':
-        specifier: ^0.20.0
-        version: 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))(@swc/helpers@0.5.23)(next@16.4.6(@babel/core@7.29.7)(@playwright/test@1.65.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        specifier: ^0.20.1
+        version: 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))(@swc/helpers@0.5.23)(next@16.4.6(@babel/core@7.29.7)(@playwright/test@1.65.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@stylexswc/postcss-plugin':
-        specifier: ^0.20.0
-        version: 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+        specifier: ^0.20.1
+        version: 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
       '@stylexswc/rollup-plugin':
-        specifier: ^0.20.0
-        version: 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+        specifier: ^0.20.1
+        version: 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
       '@types/node':
         specifier: ^24.19.2
         version: 24.19.2
@@ -1126,79 +1126,79 @@ packages:
   '@stylexjs/stylex@0.19.2':
     resolution: {integrity: sha512-l0fRhOBZ4rFiZ0GntYSlp4lYO5dPT11F3mLb7O4ShK6eE1WOjHtv9GHGQZuzHJbQkjcEaRjPSpBn6itI7yXc3Q==}
 
-  '@stylexswc/nextjs-plugin@0.20.0':
-    resolution: {integrity: sha512-r1HdZjoACGk+h3iI9V0utUJZAX9edNYrMeSGpnONMt+UXpILNVm2sklY3tkEoK37ok/1wWQusTMnXhZAq0mZNw==}
+  '@stylexswc/nextjs-plugin@0.20.1':
+    resolution: {integrity: sha512-L+nycVwKoapWCX/4BeVD+SINf+kJA7mc9mRk7vKtxwDP87LvkfxfdOe29m9OvgAPAHb0Oc/LBCReb/IXVk1Vfg==}
     peerDependencies:
       next: '>=15.0.0'
 
-  '@stylexswc/plugin-shared@0.20.0':
-    resolution: {integrity: sha512-pt3VEPW1PnqhnnGFZkpoKv5xAQpv+362QtD0dyeIy3DkkbnW+vz0MyGgpLJr5JhPGmL9AyVWo4tkfwcHyIyLrA==}
+  '@stylexswc/plugin-shared@0.20.1':
+    resolution: {integrity: sha512-o8+5nFsOtqgV9AbRB3iRpcEAbyUSxfd937+lN0ByRzcP0hkXJ/hCwz5bQrqKl1vt2Z5qRkFfGvr1NyYBOMQbJg==}
 
-  '@stylexswc/postcss-plugin@0.20.0':
-    resolution: {integrity: sha512-M8099F9UYJumKNYkKYQLlPSh5Lzu6A+KDPUCK2f4kbl5plJtU6btosAQcQW+TDAUzkWQJwatIjfJgSr10C9drA==}
+  '@stylexswc/postcss-plugin@0.20.1':
+    resolution: {integrity: sha512-oHnH7lbNx6WyhI45Q2gzcZf3v2fagZ9p/ahBJTVm0dzoVQrHAhA/jwOEYEbwQcSjmEPKlMFWTkYbRG7Swj66yw==}
 
-  '@stylexswc/rollup-plugin@0.20.0':
-    resolution: {integrity: sha512-27JBnJ/voE4u2mRBTizXdNU0bP0yLUtKvn+D4SOqgfd8hmegXCMqOcP5f7bzEDCxmRWVaPK1/8VLsXkNJ4vPRA==}
+  '@stylexswc/rollup-plugin@0.20.1':
+    resolution: {integrity: sha512-hl/yx2PhXNtEWO/muXOtA8C5NcksOWwdQcSU9hV7hnrXkmUM4nCdjSsIXo7z9COht6xRRzrBB2xx/a5AHp6W9A==}
 
-  '@stylexswc/rs-compiler-darwin-arm64@0.20.0':
-    resolution: {integrity: sha512-VAcnqFOkSk+zv26gv9zyu0Ut0BC2AN67NwsFih0zAPvzlmdL+o+i7DegML3q6vEbB/Gc7vRE5qrdqjUdcK4BjQ==}
+  '@stylexswc/rs-compiler-darwin-arm64@0.20.1':
+    resolution: {integrity: sha512-rf/BFWH3j5x2Pzr0OZozizOub854+ll2FGFK3Uz31l7rUPBg6Mx0NGf+2ScBNl4x7Rvs3O7Cjb5qce0QSNE/7g==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [darwin]
 
-  '@stylexswc/rs-compiler-darwin-x64@0.20.0':
-    resolution: {integrity: sha512-y8zT/x8S4uu8cp1im+O1N6qadSg1RaBTlO3jeLkhZOQFREwykUHRqyLvS084ASrBgbbKfnP1oNtKgNv1snBxWA==}
+  '@stylexswc/rs-compiler-darwin-x64@0.20.1':
+    resolution: {integrity: sha512-KAZCXUFq9QyXIB4dDbInEQeu4xw/qVxgj7CrSA/q6VZsY7RWDW3hAACw3tSjw4L65ViBGx5UOMkRFxLPJQS2GA==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [darwin]
 
-  '@stylexswc/rs-compiler-linux-arm64-gnu@0.20.0':
-    resolution: {integrity: sha512-t9JHiM65WQgPOK5fBkA8tH1i+WWxNfhAjASnHgLRcgisEcziLxWd7eTSB775oGE8fQu4bhUOf+SkN2DG+qMLfg==}
+  '@stylexswc/rs-compiler-linux-arm64-gnu@0.20.1':
+    resolution: {integrity: sha512-y+NMvO7nbmpL0Egcg12TjMxH2hTyK5c1WYAHtPan2L5239F86NO+wgJfF0mSpmrbXFZKcA6/CufZdAQZCvyutg==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@stylexswc/rs-compiler-linux-x64-gnu@0.20.0':
-    resolution: {integrity: sha512-ul+aPZWIYjtRoFMlSJnSqhm+NYEE2Km33lfLxImC0S4oLwejwYLXnqNPn+yLqpyXc3UAHzsUii406L3RTyC9BA==}
+  '@stylexswc/rs-compiler-linux-x64-gnu@0.20.1':
+    resolution: {integrity: sha512-e4jhkR4SNNQP4tInffhMkQh254yGxSYa4g91XDTfk9hmbdgTAs4B4v3WwyGHyDIpjlAoMuM9AUCvR3ZO0EZrAA==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@stylexswc/rs-compiler-linux-x64-musl@0.20.0':
-    resolution: {integrity: sha512-kFY93dARCI2RmIMA1JxMiN72MPFyORwDkuP86AmUBjPIMj+JjpBMSBK56xdhkX0o0Umm8IOdN33B48b9DclBZg==}
+  '@stylexswc/rs-compiler-linux-x64-musl@0.20.1':
+    resolution: {integrity: sha512-UsIU6hn7WLziwumHSn48ib9i/nNktUqdELxVEfj8p7TJsPZOa1T1iRg4oRRjHU3TOEJ94tTunIm80/0+4VwRLw==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@stylexswc/rs-compiler-win32-arm64-msvc@0.20.0':
-    resolution: {integrity: sha512-Wmx/ghRq868koczW9NblRCWEjlKFiHOwxEAoKMcgby7ZXeWKRZ1HBrtPqNQM+DkJsZZuxubEB4UUnki7baSsqQ==}
+  '@stylexswc/rs-compiler-win32-arm64-msvc@0.20.1':
+    resolution: {integrity: sha512-RPhNUhsqyjTB4XdeNSANwLhDfDK2fC0r1AJ+pr+OFpLZ8mzxqvNRmBGwKFCPTSnBznr4v2S4Yd8agsptsiXVFw==}
     engines: {node: '>= 10'}
     cpu: [arm64]
     os: [win32]
 
-  '@stylexswc/rs-compiler-win32-x64-msvc@0.20.0':
-    resolution: {integrity: sha512-LRBe/ry/XwHs8E27cEMmJzLU0GXhU7b7OtCTbNO5Kwyn4OoZHOgB1+ARCSa8kVe8/ujYeP2ZeDnxr9UsgHgngg==}
+  '@stylexswc/rs-compiler-win32-x64-msvc@0.20.1':
+    resolution: {integrity: sha512-W5H/NpiM9vUQZOtJlIDsUMNLpsdYEczAG8rxlPGfmvrMYbKSV3N/7vVqRyMD1pcYgIx4tcgz0O32keLcQi9aXQ==}
     engines: {node: '>= 10'}
     cpu: [x64]
     os: [win32]
 
-  '@stylexswc/rs-compiler@0.20.0':
-    resolution: {integrity: sha512-VAQkpvhUnam6/rpoKmpdGFvvXRh1Ht25MknIgUrJdYOAfjUDuWZYjE6HzKGvomr6drCBIQBg8ckRv7cYwW/1ow==}
+  '@stylexswc/rs-compiler@0.20.1':
+    resolution: {integrity: sha512-kloibUktitqqpduNEGfOG8pZ3TRLiTVynIWvBZKhcftictGiE8suIX7Ti1Gyl4oAeVACSPRSEfI9oRBaxNAPcQ==}
     engines: {node: '>=20'}
     peerDependencies:
       '@swc/core': ^1
 
-  '@stylexswc/rspack-plugin@0.20.0':
-    resolution: {integrity: sha512-Derai8yXtFLvdVIETCJfK9xnwk313pkF7yJin1HXuuLbMMAmXn8PSxWiuLoZ5OgvCcvv99Kr/9glVcTHSX3bSA==}
+  '@stylexswc/rspack-plugin@0.20.1':
+    resolution: {integrity: sha512-OJbrUgxncS6K5Ulj5+aRLkcdNHx7dxBaslQY1cCR3+SYxTzO+vHGfporBMGeyQbjQF+GD7kF8jPb7g/n8W7wCA==}
 
-  '@stylexswc/turbopack-plugin@0.20.0':
-    resolution: {integrity: sha512-b4pI7UXxrbWq8oZoItDnLMPv4Tz5Sb+5bcdpWsp1FosI7rZsNY3UB3gXa/qnSDptfA9g9wBcilxICk/WNrpdeA==}
+  '@stylexswc/turbopack-plugin@0.20.1':
+    resolution: {integrity: sha512-3uhuzsaw1Wsvuoe57KmEN1D5Y9r2lEkHOdnF1d8595phMechjZkM655yuQQ56oeHliuq5UpN5p+lokyvRINjVQ==}
 
-  '@stylexswc/webpack-plugin@0.20.0':
-    resolution: {integrity: sha512-CtKkRPZnyKXBYIRYQoUohBFRWucbN93lu4ZfZbYJt8NfqzOIsYQXuOP5Q6TWr/xAFh2rtYAXapG1jyVQ7OxKJw==}
+  '@stylexswc/webpack-plugin@0.20.1':
+    resolution: {integrity: sha512-bDPlqscZHBKF9sBhB40nA3vmYv6uWbwhfJ4ywT1Wk8HKZv9znS9LGSUmVddhgcPHDxFzWdyATGtKedjzk4/OGg==}
 
   '@swc/core-darwin-arm64@1.16.18':
     resolution: {integrity: sha512-ozgiCHyFDCwfXzTnaLR+i8WxEyt06GTudn9rPh08vj+u3Z8vMvt5Pi8T+BikyNXm7y++h6UMdqsnJuWrV+tk2A==}
@@ -1496,8 +1496,8 @@ packages:
   bail@2.0.2:
     resolution: {integrity: sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw==}
 
-  baseline-browser-mapping@2.11.30:
-    resolution: {integrity: sha512-YJs6Pz17RMNv8HoyKREtCY38E3BV1nPkWVmIb+XN1uHC1Vqt3KZCH/uJH9ZKRoiKb/icZ6tvehyee6RZNbFfRA==}
+  baseline-browser-mapping@2.11.39:
+    resolution: {integrity: sha512-Q9buOYhr2ggrEZpImICecZTJHCCd8yXkRUokFlUEQ8uiD6oP82F4W4jWnhOHZYV+wlvrC51V7Wy0ULyWjil5Wg==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -1505,8 +1505,8 @@ packages:
     resolution: {integrity: sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==}
     engines: {node: '>=8'}
 
-  browserslist@4.29.4:
-    resolution: {integrity: sha512-2TcbbiwXEq+N0kD36tykpCfyyQigUXmuwNQbnPp4Xk4PX9JOqVIKjJlIDjpH7uY6tmRGoAd+apeT1p60T8wsdA==}
+  browserslist@4.29.6:
+    resolution: {integrity: sha512-CmVVIQ3RVc5HxYEc9X84GvxK/C8C1wH8TlKAiO7uTxF8PDwt7r8t9Qk3J9NkMOVzX5O/HbLv3yzxZg9HPrnI9w==}
     engines: {node: ^6 || ^7 || ^8 || ^9 || ^10 || ^11 || ^12 || >=13.7}
     hasBin: true
 
@@ -1521,8 +1521,8 @@ packages:
     resolution: {integrity: sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ==}
     engines: {node: '>=6'}
 
-  caniuse-lite@1.0.30001819:
-    resolution: {integrity: sha512-LFUqIIAwpzsIuevnKnsR9qnStBcgzPShTX61lBwN9uFkkf8o8zLiebEjbW8AYtZiF+1YKDWfdt/pWDtMuG8Xwg==}
+  caniuse-lite@1.0.30001827:
+    resolution: {integrity: sha512-YWEDr46gSO81M8w6uPbaIy4++IXsirx2asUqvllNiD4BPf75ibxclUjWEqp8ObCenRv+UM2n5Y8xuRPT8V8FrQ==}
 
   ccount@2.0.1:
     resolution: {integrity: sha512-eyrF0jiFpY+3drT6383f1qhkbGsLSifNAjA61IUjZjmLCWjItY6LB9ft9YhoDgwfmclB2zhu51Lc7+95b8NRAg==}
@@ -1605,8 +1605,8 @@ packages:
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
 
-  electron-to-chromium@1.5.463:
-    resolution: {integrity: sha512-nVWNU6ltFjopvOdD44J4zoBkgO0M+WZiFKKFV7EjebOH9z0KNphk6bCEjplXtJofL21ARIuuwWOCsFkBVklm6w==}
+  electron-to-chromium@1.5.492:
+    resolution: {integrity: sha512-4uMs7omhajKiud0GqALLTazS/zyvHLTLmDWVTR+e6BnyJo5bSNrph/JoRWEFJJmY75ct9hCiSGsbFF9fLe5gDw==}
 
   entities@4.5.0:
     resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
@@ -2050,8 +2050,8 @@ packages:
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
-  next-rspack@16.4.2:
-    resolution: {integrity: sha512-XgThnvgJC71WP3G3RgA2ehsVpiF+KMrIWdyZR0uXP9JUwjIWb0Aayw+AQgqhXgDO3ug1nh+GvgmDBu4SEdX1BA==}
+  next-rspack@16.4.6:
+    resolution: {integrity: sha512-IhVJ4SWDsdIDhEMtqBYJp/91OtncYYEk0IyyVWuWsVV2qigQ71fz/NQ2wD2X17/yauD/ioqkUAVyXREe9ZiJ+Q==}
 
   next@16.4.6:
     resolution: {integrity: sha512-QZJiYhaZLJMo2KpkQGQIwvmd79WVsAWeYIU554a8d7zArS3si/IRy3lBNV/rtYhE70oLwdLYhPAXLPx8HwcwtA==}
@@ -2083,8 +2083,8 @@ packages:
       encoding:
         optional: true
 
-  node-releases@2.0.60:
-    resolution: {integrity: sha512-OmO8+GM1JUZqXET720VrJCwkjUCXmCMQm0Z3UDDRbfNLHS4NEAvY60j5jiFv0tkKw2PNNlqOLhahVmwJIOLDIQ==}
+  node-releases@2.0.65:
+    resolution: {integrity: sha512-PfvofsGQ+MiOQIPkX9fU8ELUWmy5zL74CdQaph/ismKszfFkfwXaw0cGiwbwym2hT9k5+mdyl8O5WQ1MD8EHmA==}
     engines: {node: '>=18'}
 
   oniguruma-parser@0.12.2:
@@ -2146,8 +2146,8 @@ packages:
     resolution: {integrity: sha512-g50586zr4bZmwFiTlflMu8E0bDTb5I5gertgwAKmsdUlTQIhZtunzUlD1WSzwcVWPoAVpsrA6vlfCD7oXvRwgg==}
     engines: {node: ^10 || ^12 || >=14}
 
-  postcss@8.5.31:
-    resolution: {integrity: sha512-YUbWYCgErwnMAVkjUnYa+KlMBzGpHwiIt/DE7f0G33AuX2LH9UcTk6KgWxd3zRU+pN3u/C+Xl3EnMLM4Hea7Sg==}
+  postcss@8.5.33:
+    resolution: {integrity: sha512-RVHEU9/Pp1Fnjr/MpAJsZoADukCKhfIi15OunEYiGktIkYLkPVvC1sioWolGDS7XByMTx9m/IGbro0Js13zhnQ==}
     engines: {node: ^10 || ^12 || >=14}
 
   property-information@7.2.0:
@@ -2368,8 +2368,8 @@ packages:
   unist-util-visit@5.2.0:
     resolution: {integrity: sha512-fpsYs/VVoZxfGY9/j3FQpZmN8wdLJaV1Pt38AaJNZu9uKIHcFU3halCdBveEq1HGKO1OEfJY65w1zvoFV1b3qQ==}
 
-  update-browserslist-db@1.3.4:
-    resolution: {integrity: sha512-t8wonIOdQyOjtPd2VktlBu6QjTVTks6v8bSi7kd0r2Vll8TK1JYDZtRRdbmCHOAMphkZgrzK+L+vXK4pyZ8t4A==}
+  update-browserslist-db@1.4.0:
+    resolution: {integrity: sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==}
     hasBin: true
     peerDependencies:
       browserslist: '>= 4.21.0'
@@ -2462,7 +2462,7 @@ snapshots:
     dependencies:
       '@babel/compat-data': 7.29.7
       '@babel/helper-validator-option': 7.29.7
-      browserslist: 4.29.4
+      browserslist: 4.29.6
       lru-cache: 5.1.1
       semver: 6.3.1
     optional: true
@@ -3277,97 +3277,98 @@ snapshots:
     dependencies:
       styleq: 0.2.1
 
-  '@stylexswc/nextjs-plugin@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))(@swc/helpers@0.5.23)(next@16.4.6(@babel/core@7.29.7)(@playwright/test@1.65.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@stylexswc/nextjs-plugin@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))(@swc/helpers@0.5.23)(next@16.4.6(@babel/core@7.29.7)(@playwright/test@1.65.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
-      '@stylexswc/plugin-shared': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
-      '@stylexswc/rs-compiler': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
-      '@stylexswc/rspack-plugin': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
-      '@stylexswc/turbopack-plugin': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
-      '@stylexswc/webpack-plugin': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/plugin-shared': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/rs-compiler': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/rspack-plugin': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/turbopack-plugin': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/webpack-plugin': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
       next: 16.4.6(@babel/core@7.29.7)(@playwright/test@1.65.1)(@types/node@24.19.2)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      next-rspack: 16.4.2(@swc/helpers@0.5.23)
+      next-rspack: 16.4.6(@swc/helpers@0.5.23)
     transitivePeerDependencies:
       - '@module-federation/runtime-tools'
       - '@swc/core'
       - '@swc/helpers'
 
-  '@stylexswc/plugin-shared@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))':
+  '@stylexswc/plugin-shared@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))':
     dependencies:
-      '@stylexswc/rs-compiler': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/rs-compiler': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
       loader-utils: 3.3.1
     transitivePeerDependencies:
       - '@swc/core'
 
-  '@stylexswc/postcss-plugin@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))':
+  '@stylexswc/postcss-plugin@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))':
     dependencies:
-      '@stylexswc/plugin-shared': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
-      '@stylexswc/rs-compiler': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/plugin-shared': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/rs-compiler': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
       fast-glob: 3.3.3
       glob-parent: 6.0.2
       is-glob: 4.0.3
-      postcss: 8.5.31
+      postcss: 8.5.33
     transitivePeerDependencies:
       - '@swc/core'
 
-  '@stylexswc/rollup-plugin@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))':
+  '@stylexswc/rollup-plugin@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))':
     dependencies:
-      '@stylexswc/plugin-shared': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
-      '@stylexswc/rs-compiler': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/plugin-shared': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/rs-compiler': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      browserslist: 4.29.6
       lightningcss: 1.33.0
     transitivePeerDependencies:
       - '@swc/core'
 
-  '@stylexswc/rs-compiler-darwin-arm64@0.20.0':
+  '@stylexswc/rs-compiler-darwin-arm64@0.20.1':
     optional: true
 
-  '@stylexswc/rs-compiler-darwin-x64@0.20.0':
+  '@stylexswc/rs-compiler-darwin-x64@0.20.1':
     optional: true
 
-  '@stylexswc/rs-compiler-linux-arm64-gnu@0.20.0':
+  '@stylexswc/rs-compiler-linux-arm64-gnu@0.20.1':
     optional: true
 
-  '@stylexswc/rs-compiler-linux-x64-gnu@0.20.0':
+  '@stylexswc/rs-compiler-linux-x64-gnu@0.20.1':
     optional: true
 
-  '@stylexswc/rs-compiler-linux-x64-musl@0.20.0':
+  '@stylexswc/rs-compiler-linux-x64-musl@0.20.1':
     optional: true
 
-  '@stylexswc/rs-compiler-win32-arm64-msvc@0.20.0':
+  '@stylexswc/rs-compiler-win32-arm64-msvc@0.20.1':
     optional: true
 
-  '@stylexswc/rs-compiler-win32-x64-msvc@0.20.0':
+  '@stylexswc/rs-compiler-win32-x64-msvc@0.20.1':
     optional: true
 
-  '@stylexswc/rs-compiler@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))':
+  '@stylexswc/rs-compiler@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))':
     dependencies:
       '@swc/core': 1.16.18(@swc/helpers@0.5.23)
       picomatch: 4.0.7
     optionalDependencies:
-      '@stylexswc/rs-compiler-darwin-arm64': 0.20.0
-      '@stylexswc/rs-compiler-darwin-x64': 0.20.0
-      '@stylexswc/rs-compiler-linux-arm64-gnu': 0.20.0
-      '@stylexswc/rs-compiler-linux-x64-gnu': 0.20.0
-      '@stylexswc/rs-compiler-linux-x64-musl': 0.20.0
-      '@stylexswc/rs-compiler-win32-arm64-msvc': 0.20.0
-      '@stylexswc/rs-compiler-win32-x64-msvc': 0.20.0
+      '@stylexswc/rs-compiler-darwin-arm64': 0.20.1
+      '@stylexswc/rs-compiler-darwin-x64': 0.20.1
+      '@stylexswc/rs-compiler-linux-arm64-gnu': 0.20.1
+      '@stylexswc/rs-compiler-linux-x64-gnu': 0.20.1
+      '@stylexswc/rs-compiler-linux-x64-musl': 0.20.1
+      '@stylexswc/rs-compiler-win32-arm64-msvc': 0.20.1
+      '@stylexswc/rs-compiler-win32-x64-msvc': 0.20.1
 
-  '@stylexswc/rspack-plugin@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))':
+  '@stylexswc/rspack-plugin@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))':
     dependencies:
-      '@stylexswc/plugin-shared': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/plugin-shared': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
     transitivePeerDependencies:
       - '@swc/core'
 
-  '@stylexswc/turbopack-plugin@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))':
+  '@stylexswc/turbopack-plugin@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))':
     dependencies:
-      '@stylexswc/plugin-shared': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
-      '@stylexswc/rs-compiler': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/plugin-shared': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/rs-compiler': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
       loader-utils: 3.3.1
     transitivePeerDependencies:
       - '@swc/core'
 
-  '@stylexswc/webpack-plugin@0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))':
+  '@stylexswc/webpack-plugin@0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))':
     dependencies:
-      '@stylexswc/plugin-shared': 0.20.0(@swc/core@1.16.18(@swc/helpers@0.5.23))
+      '@stylexswc/plugin-shared': 0.20.1(@swc/core@1.16.18(@swc/helpers@0.5.23))
     transitivePeerDependencies:
       - '@swc/core'
 
@@ -3569,20 +3570,19 @@ snapshots:
 
   bail@2.0.2: {}
 
-  baseline-browser-mapping@2.11.30: {}
+  baseline-browser-mapping@2.11.39: {}
 
   braces@3.0.3:
     dependencies:
       fill-range: 7.1.1
 
-  browserslist@4.29.4:
+  browserslist@4.29.6:
     dependencies:
-      baseline-browser-mapping: 2.11.30
-      caniuse-lite: 1.0.30001819
-      electron-to-chromium: 1.5.463
-      node-releases: 2.0.60
-      update-browserslist-db: 1.3.4(browserslist@4.29.4)
-    optional: true
+      baseline-browser-mapping: 2.11.39
+      caniuse-lite: 1.0.30001827
+      electron-to-chromium: 1.5.492
+      node-releases: 2.0.65
+      update-browserslist-db: 1.4.0(browserslist@4.29.6)
 
   bytestring@1.0.1: {}
 
@@ -3590,7 +3590,7 @@ snapshots:
 
   callsites@3.1.0: {}
 
-  caniuse-lite@1.0.30001819: {}
+  caniuse-lite@1.0.30001827: {}
 
   ccount@2.0.1: {}
 
@@ -3661,8 +3661,7 @@ snapshots:
       domelementtype: 2.3.0
       domhandler: 5.0.3
 
-  electron-to-chromium@1.5.463:
-    optional: true
+  electron-to-chromium@1.5.492: {}
 
   entities@4.5.0: {}
 
@@ -3686,8 +3685,7 @@ snapshots:
       esast-util-from-estree: 2.0.0
       vfile-message: 4.0.3
 
-  escalade@3.2.0:
-    optional: true
+  escalade@3.2.0: {}
 
   eslint-visitor-keys@5.0.1: {}
 
@@ -4324,7 +4322,7 @@ snapshots:
 
   nanoid@3.3.20: {}
 
-  next-rspack@16.4.2(@swc/helpers@0.5.23):
+  next-rspack@16.4.6(@swc/helpers@0.5.23):
     dependencies:
       '@next/rspack-core': 1.0.3(@swc/helpers@0.5.23)
     transitivePeerDependencies:
@@ -4335,8 +4333,8 @@ snapshots:
     dependencies:
       '@next/env': 16.4.6
       '@swc/helpers': 0.5.23
-      baseline-browser-mapping: 2.11.30
-      caniuse-lite: 1.0.30001819
+      baseline-browser-mapping: 2.11.39
+      caniuse-lite: 1.0.30001827
       postcss: 8.5.23
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -4362,8 +4360,7 @@ snapshots:
     dependencies:
       whatwg-url: 5.0.0
 
-  node-releases@2.0.60:
-    optional: true
+  node-releases@2.0.65: {}
 
   oniguruma-parser@0.12.2: {}
 
@@ -4464,7 +4461,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.2
 
-  postcss@8.5.31:
+  postcss@8.5.33:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -4777,12 +4774,11 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.1.0
 
-  update-browserslist-db@1.3.4(browserslist@4.29.4):
+  update-browserslist-db@1.4.0(browserslist@4.29.6):
     dependencies:
-      browserslist: 4.29.4
+      browserslist: 4.29.6
       escalade: 3.2.0
       picocolors: 1.1.1
-    optional: true
 
   vfile-message@4.0.3:
     dependencies:
