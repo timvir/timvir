@@ -14,6 +14,9 @@ export interface SearchResponse {
   results: SearchResult[];
 }
 
+/**
+ * A link to content that matches the query, e.g. a page, a section, or a block.
+ */
 export interface SearchResult {
   /**
    * A valid URL, relative or absolute. It may include a hash with an element id and a

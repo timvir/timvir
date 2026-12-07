@@ -15,6 +15,7 @@ With an empty query, the dialog lists the headings of the current page.
 
 The dialog gets its results from a _search provider_, an object with a single `search` function.
 It receives the query and returns the results, best match first.
+Each result is a link to content that matches the query, e.g. a page, a section, or a block.
 
 ```typescript
 interface SearchProvider {
