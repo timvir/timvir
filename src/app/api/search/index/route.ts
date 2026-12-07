@@ -98,12 +98,14 @@ function indexPage(route: string, file: string): SearchDocument[] {
 
       /*
        * Mirrors the heading components in 'timvir/builtins': only a heading whose
-       * React children are a single string gets an id.
+       * React children are a single string gets an id. Other headings are linked to
+       * with a text fragment.
        */
       const [child] = node.children;
       const anchor = node.children.length === 1 && child.type === "text" ? anchorize(child.value) : undefined;
+      const textFragment = anchor ? undefined : title;
 
-      section = { type: "heading", title, context: [], path: route, anchor, text: [] };
+      section = { type: "heading", title, context: [], path: route, anchor, textFragment, text: [] };
       documents.push(section);
       continue;
     }

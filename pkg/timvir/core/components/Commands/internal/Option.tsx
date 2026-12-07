@@ -11,7 +11,7 @@ export interface OptionProps {
   selected: boolean;
 
   onMouseMove: () => void;
-  onClick: () => void;
+  onClick: (ev: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export function Option(props: OptionProps) {

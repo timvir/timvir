@@ -13,7 +13,7 @@ export function indexSearch(options: IndexSearchOptions): SearchProvider {
   let engine: undefined | Promise<ReturnType<typeof createEngine>>;
 
   return {
-    async search(query) {
+    async search(query, { signal }) {
       engine ??= options.load().then(
         (index) => createEngine(index.documents),
         (error) => {
@@ -22,7 +22,10 @@ export function indexSearch(options: IndexSearchOptions): SearchProvider {
         },
       );
 
-      return { results: (await engine).search(query) };
+      const loaded = await engine;
+      signal.throwIfAborted();
+
+      return { results: loaded.search(query) };
     },
   };
 }

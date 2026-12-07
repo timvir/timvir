@@ -104,7 +104,7 @@ export function Palette(props: PaletteProps) {
     if (activeIndex >= 0) {
       document.getElementById(`${id}-option-${activeIndex}`)?.scrollIntoView({ block: "nearest" });
     }
-  }, [id, activeIndex]);
+  }, [id, activeIndex, items]);
 
   function onKeyDown(ev: React.KeyboardEvent<HTMLInputElement>) {
     if (pending && (ev.key === "ArrowDown" || ev.key === "ArrowUp" || ev.key === "Enter")) {
@@ -129,7 +129,18 @@ export function Palette(props: PaletteProps) {
   }
 
   return (
-    <Root {...stylex.props(styles.root)}>
+    <Root
+      {...stylex.props(styles.root)}
+      onMouseDown={(ev) => {
+        /*
+         * The input handles the keyboard for the whole palette, so it must keep the
+         * focus.
+         */
+        if (!(ev.target instanceof HTMLInputElement)) {
+          ev.preventDefault();
+        }
+      }}
+    >
       <div {...stylex.props(styles.prompt)}>
         <Icons.Search {...stylex.props(styles.promptIcon)} />
         <input
@@ -139,7 +150,7 @@ export function Palette(props: PaletteProps) {
           aria-expanded="true"
           aria-controls={`${id}-listbox`}
           aria-autocomplete="list"
-          aria-activedescendant={activeIndex >= 0 ? optionId(activeIndex) : undefined}
+          aria-activedescendant={!pending && activeIndex >= 0 ? optionId(activeIndex) : undefined}
           autoComplete="off"
           spellCheck={false}
           placeholder="Search documentation…"
@@ -148,6 +159,9 @@ export function Palette(props: PaletteProps) {
             setQuery(ev.currentTarget.value);
             if (!ev.currentTarget.value.trim()) {
               setResponse(initialResponse);
+              if (response.results.length > 0) {
+                setSettled(false);
+              }
             }
           }}
           onKeyDown={onKeyDown}
@@ -157,8 +171,8 @@ export function Palette(props: PaletteProps) {
       <div {...stylex.props(styles.body)}>
         <div {...stylex.props(styles.sectionLabel)}>{label}</div>
 
-        <div {...stylex.props(styles.results, pending && styles.pending, (pending || !settled) && styles.inert)}>
-          <div id={`${id}-listbox`} role="listbox" aria-label={label} aria-busy={pending}>
+        <div {...stylex.props(styles.results, pending && styles.pending, !settled && styles.unsettled)} inert={pending}>
+          <div id={`${id}-listbox`} role="listbox" aria-label={label}>
             {items.map((result, index) => (
               <Option
                 key={`${result.url}#${index}`}
@@ -170,7 +184,17 @@ export function Palette(props: PaletteProps) {
                     setActive(index);
                   }
                 }}
-                onClick={onNavigate}
+                onClick={(ev) => {
+                  /*
+                   * Screen readers activate a link with a click event, which
+                   * 'pointer-events: none' does not block.
+                   */
+                  if (!settled) {
+                    ev.preventDefault();
+                  } else {
+                    onNavigate();
+                  }
+                }}
               />
             ))}
           </div>
@@ -262,7 +286,7 @@ const styles = stylex.create({
      */
     transitionDelay: "100ms",
   },
-  inert: {
+  unsettled: {
     pointerEvents: "none",
   },
   empty: {
