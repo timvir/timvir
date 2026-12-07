@@ -128,7 +128,7 @@ function clean(text: string): string {
 }
 
 /**
- * Must match `anchorize` in pkg/timvir/builtins/anchorize.ts, which generates the `id`
+ * Must match `anchorize` in pkg/timvir/builtins/components.tsx, which generates the `id`
  * of the headings on the page.
  */
 function anchorize(text: string): string {

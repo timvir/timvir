@@ -3,7 +3,17 @@ import * as React from "react";
 import { layoutStyles } from "../core/layout";
 import { typography } from "../core/styles";
 import * as Icons from "../icons";
-import { anchorize } from "./anchorize";
+
+const anchorize = (children?: React.ReactNode): undefined | string => {
+  if (typeof children === "string") {
+    return children
+      .toLowerCase()
+      .replace(/[ _]+/g, "-")
+      .replace(/[!:^*./\\]/g, "");
+  } else {
+    return undefined;
+  }
+};
 
 const headingStyles = stylex.create({
   a: {
