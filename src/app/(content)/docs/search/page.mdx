@@ -1,7 +1,8 @@
 # Search
 
 Timvir has a built-in search dialog.
-It lists pages, headings, and blocks (Code, Exhibit, Viewport) that match the query, together with the location where each was found.
+It lists the results that match the query, together with the location where each was found.
+On this site, the results are pages, headings, and blocks (Code, Exhibit, Viewport).
 
 To open the search, either:
 
@@ -12,16 +13,31 @@ With an empty query, the dialog lists the headings of the current page.
 
 ## Search Providers
 
-The dialog gets its results from a _search provider_, an object with a single `q` function.
+The dialog gets its results from a _search provider_, an object with a single `search` function.
 It receives the query and returns the results, best match first.
 
 ```typescript
 interface SearchProvider {
-  q(query: string, options: { signal: AbortSignal }): Promise<SearchResult[]>;
+  search(query: string, options: { signal: AbortSignal }): Promise<SearchResult>;
+}
+
+interface SearchResult {
+  results: SearchResultItem[];
+}
+
+interface SearchResultItem {
+  type: string;
+  title: string;
+  url: string;
+  snippet?: string;
 }
 ```
 
 The `signal` is aborted when the user changes the query before the results arrive.
+The dialog does not call the provider while the query is empty.
+
+The `url` of an item must be a valid URL, relative or absolute.
+To link to a spot on the page, it can include a hash with the `id` of an element, and a [text fragment] (`#id:~:text=…`) that the browser highlights.
 
 Pass the provider to the `<Page>` component:
 
@@ -31,49 +47,17 @@ Pass the provider to the `<Page>` component:
 
 Without a provider, Timvir searches the page titles in the table of contents.
 
-## Search Index
-
-To search the content of the pages, build a search index and load it with `indexSearch`.
-The index is loaded when the user searches for the first time, and searched in the browser.
-
-```typescript
-import { indexSearch } from "timvir/search";
-
-const provider = indexSearch({
-  load: () => fetch("/search-index.json").then((res) => res.json()),
-});
-```
-
-The index is a list of documents, each one a page, a section under a heading, or a block:
-
-```json
-{
-  "version": 1,
-  "documents": [
-    {
-      "type": "heading",
-      "title": "Bleed",
-      "path": "/blocks/Exhibit",
-      "anchor": "bleed",
-      "text": ["Use the bleed prop to control how much the checkered background extends…"]
-    }
-  ]
-}
-```
-
-Timvir does not ship tooling to build the index yet.
-This site builds its index from the MDX sources with [`scripts/search-index.ts`](https://github.com/timvir/timvir/blob/main/scripts/search-index.ts), which you can use as a starting point.
-
-## Server-Side Search
-
-A provider can also send the query to an API route, and use any search engine on the server (e.g. [Algolia] or a vector search):
+A provider can send the query to an API route, and use any search engine on the server (e.g. [Algolia] or a vector search):
 
 ```typescript
 const provider = {
-  q: (query, { signal }) =>
+  search: (query, { signal }) =>
     fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal }).then((res) => res.json()),
 };
 ```
+
+This site searches a search index in the browser, which it builds from the MDX sources with [`scripts/search-index.ts`](https://github.com/timvir/timvir/blob/main/scripts/search-index.ts).
+That search provider is not part of the `timvir` package yet.
 
 ## Result Types
 
@@ -94,3 +78,4 @@ Providers can return any other type, and configure how it is shown:
 ```
 
 [Algolia]: https://www.algolia.com/
+[text fragment]: https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments

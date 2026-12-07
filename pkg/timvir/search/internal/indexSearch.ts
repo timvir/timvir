@@ -1,5 +1,6 @@
-import { createEngine } from "./internal";
-import type { SearchIndex, SearchProvider } from "./types";
+import type { SearchProvider } from "../types";
+import { createEngine } from "./engine";
+import type { SearchIndex } from "./types";
 
 interface IndexSearchOptions {
   /**
@@ -12,7 +13,7 @@ export function indexSearch(options: IndexSearchOptions): SearchProvider {
   let engine: undefined | Promise<ReturnType<typeof createEngine>>;
 
   return {
-    async q(query) {
+    async search(query) {
       engine ??= options.load().then(
         (index) => createEngine(index.documents),
         (error) => {
@@ -21,7 +22,7 @@ export function indexSearch(options: IndexSearchOptions): SearchProvider {
         },
       );
 
-      return (await engine).search(query);
+      return { results: (await engine).search(query) };
     },
   };
 }

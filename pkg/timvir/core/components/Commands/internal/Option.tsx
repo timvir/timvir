@@ -3,13 +3,13 @@
 import * as stylex from "@stylexjs/stylex";
 import type * as React from "react";
 import { useContext } from "timvir/context";
-import type { SearchResult, SearchResultType } from "timvir/search";
+import type { SearchResultItem, SearchResultType } from "timvir/search";
 import * as Icons from "../../../../icons";
 import { similarity, words } from "../../../../search/internal";
 
 export interface OptionProps {
   id: string;
-  result: SearchResult;
+  result: SearchResultItem;
   type?: SearchResultType;
   breadcrumb: string[];
   tokens: string[];
@@ -34,12 +34,16 @@ export function Option(props: OptionProps) {
    * text fragments on a document navigation. So results that carry one use a plain
    * anchor, at the cost of a full page load.
    */
-  const Link = result.textFragment ? "a" : navigation.Link;
+  const target = new URL(result.url, window.location.href);
+  const sameOrigin = target.origin === window.location.origin;
+  const Link = sameOrigin && !target.hash.includes(":~:") ? navigation.Link : "a";
+  const location =
+    breadcrumb.length > 0 ? breadcrumb.join(" › ") : sameOrigin ? target.pathname : `${target.host}${target.pathname}`;
 
   return (
     <Link
       id={id}
-      href={href(result)}
+      href={result.url}
       role="option"
       aria-selected={selected}
       tabIndex={-1}
@@ -50,21 +54,12 @@ export function Option(props: OptionProps) {
       <span {...stylex.props(styles.optionIcon)}>{type?.icon ?? <Icons.ChevronsRight width={16} height={16} />}</span>
       <span {...stylex.props(styles.optionText)}>
         <span {...stylex.props(styles.optionTitle)}>{highlight(result.title, tokens)}</span>
-        <span {...stylex.props(styles.optionMeta)}>{breadcrumb.length > 0 ? breadcrumb.join(" › ") : result.path}</span>
+        <span {...stylex.props(styles.optionMeta)}>{location}</span>
         {result.snippet && <span {...stylex.props(styles.optionSnippet)}>{highlight(result.snippet, tokens)}</span>}
       </span>
       <span {...stylex.props(styles.optionType)}>{type?.label ?? result.type}</span>
     </Link>
   );
-}
-
-function href(result: SearchResult): string {
-  let fragment = result.anchor ?? "";
-  if (result.textFragment) {
-    fragment += `:~:text=${encodeURIComponent(result.textFragment).replaceAll("-", "%2D")}`;
-  }
-
-  return fragment ? `${result.path}#${fragment}` : result.path;
 }
 
 function highlight(text: string, tokens: string[]): React.ReactNode {

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type * as React from "react";
 import { Page } from "timvir/core";
-import { indexSearch } from "timvir/search";
+import { indexSearch } from "timvir/search/internal";
 import toc from "../../timvir/toc";
 
 const search: React.ComponentPropsWithoutRef<typeof Page>["search"] = {

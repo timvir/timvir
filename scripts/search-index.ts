@@ -4,7 +4,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { mdxFromMarkdown } from "mdast-util-mdx";
 import { toString as mdastToString } from "mdast-util-to-string";
 import { mdxjs } from "micromark-extension-mdxjs";
-import type { SearchDocument, SearchIndex } from "timvir/search";
+import type { SearchDocument, SearchIndex } from "timvir/search/internal";
 import { SKIP, visit } from "unist-util-visit";
 import { anchorize } from "../pkg/timvir/builtins/anchorize.ts";
 

@@ -1,5 +1,6 @@
-import type { SearchDocument, SearchResult } from "../types";
+import type { SearchResultItem } from "../types";
 import { similarity, words } from "./text";
+import type { SearchDocument } from "./types";
 
 const fieldWeight = {
   title: 4,
@@ -49,7 +50,7 @@ export function createEngine(documents: readonly SearchDocument[]) {
     }
   });
 
-  function search(query: string): SearchResult[] {
+  function search(query: string): SearchResultItem[] {
     const tokens = [...new Set(words(query).map(({ term }) => term))];
     if (tokens.length === 0) {
       return [];
@@ -107,14 +108,12 @@ export function createEngine(documents: readonly SearchDocument[]) {
   return { search };
 }
 
-function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<string>): SearchResult {
+function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<string>): SearchResultItem {
   const { type, title, path, anchor } = document;
-  const result: SearchResult = { type, title, path, anchor };
 
   const titleTerms = words(title).map(({ term }) => term);
   if (tokens.every((token) => titleTerms.some((term) => similarity(token, term) > 0))) {
-    result.textFragment = document.textFragment;
-    return result;
+    return { type, title, url: url(path, anchor, document.textFragment) };
   }
 
   for (const paragraph of document.text ?? []) {
@@ -131,11 +130,22 @@ function toResult(document: SearchDocument, tokens: string[], matchedTerms: Set<
       end = last ? last.end : start + snippetLength;
     }
 
-    result.snippet = `${start > 0 ? "…" : ""}${paragraph.slice(start, end)}${end < paragraph.length ? "…" : ""}`;
-    result.textFragment = paragraph.slice(ws[i].start, ws[Math.min(ws.length - 1, i + fragmentWords - 1)].end);
-
-    return result;
+    return {
+      type,
+      title,
+      url: url(path, anchor, paragraph.slice(ws[i].start, ws[Math.min(ws.length - 1, i + fragmentWords - 1)].end)),
+      snippet: `${start > 0 ? "…" : ""}${paragraph.slice(start, end)}${end < paragraph.length ? "…" : ""}`,
+    };
   }
 
-  return result;
+  return { type, title, url: url(path, anchor) };
+}
+
+function url(path: string, anchor?: string, textFragment?: string): string {
+  let fragment = anchor ? encodeURIComponent(anchor) : "";
+  if (textFragment) {
+    fragment += `:~:text=${encodeURIComponent(textFragment).replaceAll("-", "%2D")}`;
+  }
+
+  return fragment ? `${path}#${fragment}` : path;
 }

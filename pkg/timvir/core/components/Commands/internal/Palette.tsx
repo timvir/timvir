@@ -3,7 +3,7 @@
 import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
 import { useContext } from "timvir/context";
-import type { SearchProvider, SearchResult, SearchResultType } from "timvir/search";
+import type { SearchProvider, SearchResultItem, SearchResultType } from "timvir/search";
 import * as Icons from "../../../../icons";
 import { words } from "../../../../search/internal";
 import { typography } from "../../../styles";
@@ -47,7 +47,7 @@ export function Palette(props: PaletteProps) {
   const [search, setSearch] = React.useState({
     status: "idle" as "idle" | "loading" | "error",
     query: "",
-    results: [] as SearchResult[],
+    results: [] as SearchResultItem[],
   });
   const [active, setActive] = React.useState(0);
   const [outline] = React.useState(() => headingsOnPage(pathname));
@@ -62,8 +62,8 @@ export function Palette(props: PaletteProps) {
     const controller = new AbortController();
     const timeout = setTimeout(() => {
       setSearch((search) => ({ ...search, status: "loading" }));
-      provider.q(trimmedQuery, { signal: controller.signal }).then(
-        (results) => {
+      provider.search(trimmedQuery, { signal: controller.signal }).then(
+        ({ results }) => {
           if (!controller.signal.aborted) {
             setSearch({ status: "idle", query: trimmedQuery, results });
             setActive(0);
@@ -144,11 +144,11 @@ export function Palette(props: PaletteProps) {
         <div id={`${id}-listbox`} role="listbox" aria-label={trimmedQuery ? "Results" : "On this page"}>
           {items.map((result, index) => (
             <Option
-              key={`${result.path}#${result.anchor ?? ""}#${index}`}
+              key={`${result.url}#${index}`}
               id={optionId(index)}
               result={result}
               type={types?.[result.type] ?? builtinTypes[result.type]}
-              breadcrumb={breadcrumb(toc, result.path)}
+              breadcrumb={breadcrumb(toc, result.url)}
               tokens={tokens}
               selected={index === activeIndex}
               divider={index > 0 && index !== activeIndex && index - 1 !== activeIndex}
@@ -191,13 +191,18 @@ export function Palette(props: PaletteProps) {
   );
 }
 
-function breadcrumb(toc: readonly Node[], path: string): string[] {
+function breadcrumb(toc: readonly Node[], url: string): string[] {
+  const target = new URL(url, window.location.href);
+  return target.origin === window.location.origin ? trail(toc, target.pathname) : [];
+}
+
+function trail(toc: readonly Node[], path: string): string[] {
   for (const node of toc) {
     if (node.path === path) {
       return [node.label];
     }
 
-    const rest = breadcrumb(node.children ?? [], path);
+    const rest = trail(node.children ?? [], path);
     if (rest.length > 0) {
       return [node.label, ...rest];
     }
@@ -206,12 +211,11 @@ function breadcrumb(toc: readonly Node[], path: string): string[] {
   return [];
 }
 
-function headingsOnPage(pathname: string): SearchResult[] {
+function headingsOnPage(pathname: string): SearchResultItem[] {
   return [...document.querySelectorAll<HTMLHeadingElement>("h2[id], h3[id], h4[id]")].map((heading) => ({
     type: "heading",
     title: heading.textContent ?? "",
-    path: pathname,
-    anchor: heading.id,
+    url: `${pathname}#${encodeURIComponent(heading.id)}`,
   }));
 }
 
