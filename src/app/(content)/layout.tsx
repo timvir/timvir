@@ -10,11 +10,11 @@ import toc from "../../timvir/toc";
 
 const search: React.ComponentPropsWithoutRef<typeof Page>["search"] = {
   /*
-   * Built by src/app/search-index.json/route.ts.
+   * Built by src/app/api/search/index/route.ts.
    */
   provider: indexSearch({
     load: async () => {
-      const response = await fetch("/search-index.json");
+      const response = await fetch("/api/search/index");
       if (!response.ok) {
         throw new Error(`Failed to load the search index: ${response.status}`);
       }
