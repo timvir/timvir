@@ -5,7 +5,7 @@ import * as React from "react";
 import { useContext } from "timvir/context";
 import type { SearchProvider, SearchResult } from "timvir/search";
 import * as Icons from "../../../../icons";
-import { icons, words } from "../../../../search/internal";
+import { icons } from "../../../../search/internal";
 import { typography } from "../../../styles";
 import { Option } from "./Option";
 
@@ -106,8 +106,6 @@ export function Palette(props: PaletteProps) {
     }
   }, [id, activeIndex]);
 
-  const tokens = words(response.query).map(({ term }) => term);
-
   function onKeyDown(ev: React.KeyboardEvent<HTMLInputElement>) {
     if (pending && (ev.key === "ArrowDown" || ev.key === "ArrowUp" || ev.key === "Enter")) {
       ev.preventDefault();
@@ -166,7 +164,6 @@ export function Palette(props: PaletteProps) {
                 key={`${result.url}#${index}`}
                 id={optionId(index)}
                 result={result}
-                tokens={tokens}
                 selected={index === activeIndex}
                 onMouseMove={() => {
                   if (index !== activeIndex) {

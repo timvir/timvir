@@ -4,12 +4,10 @@ import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
 import { useContext } from "timvir/context";
 import type { SearchResult } from "timvir/search";
-import { similarity, words } from "../../../../search/internal";
 
 export interface OptionProps {
   id: string;
   result: SearchResult;
-  tokens: string[];
   selected: boolean;
 
   onMouseMove: () => void;
@@ -17,7 +15,7 @@ export interface OptionProps {
 }
 
 export function Option(props: OptionProps) {
-  const { id, result, tokens, selected, onMouseMove, onClick } = props;
+  const { id, result, selected, onMouseMove, onClick } = props;
 
   const { navigation } = useContext();
 
@@ -46,7 +44,7 @@ export function Option(props: OptionProps) {
           <span {...stylex.props(styles.context)}>
             {result.context.map((label, index) => (
               <React.Fragment key={index}>
-                <span {...stylex.props(styles.label)}>{highlight(label, tokens)}</span>
+                <span {...stylex.props(styles.label)}>{label}</span>
                 <span aria-hidden {...stylex.props(styles.separator)}>
                   ›
                 </span>
@@ -54,33 +52,10 @@ export function Option(props: OptionProps) {
             ))}
           </span>
         )}
-        <span {...stylex.props(styles.text)}>{highlight(result.text, tokens)}</span>
+        <span {...stylex.props(styles.text)}>{result.text}</span>
       </span>
     </Link>
   );
-}
-
-function highlight(text: string, tokens: string[]): React.ReactNode {
-  if (tokens.length === 0) {
-    return text;
-  }
-
-  const nodes: React.ReactNode[] = [];
-  let offset = 0;
-  for (const { term, start, end } of words(text)) {
-    if (tokens.some((token) => similarity(token, term) > 0)) {
-      nodes.push(
-        text.slice(offset, start),
-        <mark key={start} {...stylex.props(styles.mark)}>
-          {text.slice(start, end)}
-        </mark>,
-      );
-      offset = end;
-    }
-  }
-  nodes.push(text.slice(offset));
-
-  return nodes;
 }
 
 const styles = stylex.create({
@@ -135,10 +110,5 @@ const styles = stylex.create({
     minWidth: 0,
     overflow: "hidden",
     textOverflow: "ellipsis",
-  },
-  mark: {
-    backgroundColor: "transparent",
-    color: "var(--timvir-text-color)",
-    fontWeight: 600,
   },
 });

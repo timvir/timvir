@@ -33,7 +33,8 @@ export interface SearchResult {
 
   /**
    * The result itself, e.g. the title of a page, a heading, a caption, or an excerpt
-   * of a paragraph. Ideally it contains the words that match the query.
+   * of a paragraph. Ideally it contains the words that match the query. The command
+   * palette shows it as is, without highlighting the query.
    */
   text: string;
 
