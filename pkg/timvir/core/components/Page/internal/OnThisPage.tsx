@@ -11,7 +11,7 @@ export interface Heading {
 
 /**
  * Must match the breakpoint at which `layoutStyles.gridWithAside` reserves the space for
- * the expanded table of contents.
+ * the table of contents.
  */
 const wideQuery = "(min-width: 91rem)";
 
@@ -32,25 +32,20 @@ export interface OnThisPageProps {
 export function OnThisPage(props: OnThisPageProps) {
   const { articleRef, headings, start } = props;
 
-  const panelId = React.useId();
   const railRef = React.useRef<HTMLDivElement>(null);
   const stickyRef = React.useRef<HTMLElement>(null);
-  const panelRef = React.useRef<HTMLDivElement>(null);
-  const buttonRef = React.useRef<HTMLButtonElement>(null);
+  const listRef = React.useRef<HTMLUListElement>(null);
 
   const wide = React.useSyncExternalStore(subscribeWide, getWide, () => false);
-  const [obscuring, setObscuring] = React.useState(false);
-  const [open, setOpen] = React.useState(false);
+  const [hidden, setHidden] = React.useState(true);
   const [activeId, setActiveId] = React.useState<string>();
-
-  const collapsed = !wide || obscuring;
 
   React.useEffect(() => {
     const article = articleRef.current;
     const rail = railRef.current;
     const sticky = stickyRef.current;
-    const panel = panelRef.current;
-    if (!article || !rail || !sticky || !panel) {
+    const list = listRef.current;
+    if (!wide || !article || !rail || !sticky || !list) {
       return;
     }
 
@@ -60,18 +55,22 @@ export function OnThisPage(props: OnThisPageProps) {
     const update = () => {
       frame = 0;
 
+      /*
+       * The list's 'scrollHeight' is its full height even while it is collapsed, so hiding
+       * the table of contents does not change the area that is checked for overlap.
+       */
       const top = sticky.getBoundingClientRect().top;
-      const bottom = top + panel.offsetHeight;
+      const bottom = top + list.scrollHeight;
 
-      let nextObscuring = false;
+      let nextHidden = false;
       for (const element of candidates) {
         const rect = element.getBoundingClientRect();
         if (rect.top < bottom && rect.bottom > top) {
-          nextObscuring = true;
+          nextHidden = true;
           break;
         }
       }
-      setObscuring(nextObscuring);
+      setHidden(nextHidden);
 
       const threshold = window.innerHeight / 4;
       let nextActiveId = headings[0]?.id;
@@ -92,18 +91,14 @@ export function OnThisPage(props: OnThisPageProps) {
 
     /*
      * The observer only narrows the children down to those that reach horizontally into
-     * the column of the table of contents. Whether they also overlap vertically is decided
-     * in 'update', because the vertical position of the table of contents changes while it
-     * is not yet stuck (e.g. below a cover image).
+     * the table of contents. Whether they also overlap vertically is decided in 'update',
+     * because the vertical position of the table of contents changes while it is not yet
+     * stuck (e.g. below a cover image).
      */
     let intersectionObserver: IntersectionObserver | undefined;
     const observeChildren = () => {
       intersectionObserver?.disconnect();
       candidates.clear();
-
-      if (!wide) {
-        return;
-      }
 
       const { left, right } = rail.getBoundingClientRect();
       const viewportWidth = document.documentElement.clientWidth;
@@ -154,83 +149,31 @@ export function OnThisPage(props: OnThisPageProps) {
     return null;
   }
 
-  const panelVisible = !collapsed || open;
-
   return (
     <div ref={railRef} {...stylex.props(styles.rail, styles.start(start))}>
       <nav
         ref={stickyRef}
         aria-label="On this page"
-        {...stylex.props(styles.sticky)}
-        onPointerEnter={(ev) => {
-          if (collapsed && ev.pointerType === "mouse") {
-            setOpen(true);
-          }
-        }}
-        onPointerLeave={(ev) => {
-          if (ev.pointerType === "mouse") {
-            setOpen(false);
-          }
-        }}
-        onBlur={(ev) => {
-          if (!ev.currentTarget.contains(ev.relatedTarget)) {
-            setOpen(false);
-          }
-        }}
-        onKeyDown={(ev) => {
-          if (ev.key === "Escape" && open) {
-            setOpen(false);
-            buttonRef.current?.focus();
-          }
-        }}
+        {...stylex.props(styles.sticky, hidden && styles.hiddenSticky)}
+        inert={hidden}
       >
-        {collapsed && (
-          <button
-            ref={buttonRef}
-            type="button"
-            aria-label="On this page"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen(!open)}
-            {...stylex.props(styles.minimap)}
-          >
-            {headings.map((heading) => (
-              <span
-                key={heading.id}
+        <ul ref={listRef} {...stylex.props(styles.list)}>
+          {headings.map((heading) => (
+            <li key={heading.id}>
+              <a
+                href={`#${heading.id}`}
+                aria-current={heading.id === activeId ? "location" : undefined}
                 {...stylex.props(
-                  styles.line,
-                  heading.level === 3 && styles.nestedLine,
-                  heading.id === activeId && styles.activeLine,
+                  styles.link,
+                  heading.level === 3 && styles.nestedLink,
+                  heading.id === activeId && styles.activeLink,
                 )}
-              />
-            ))}
-          </button>
-        )}
-
-        <div
-          ref={panelRef}
-          id={panelId}
-          {...stylex.props(styles.panel, collapsed && styles.floating, !panelVisible && styles.hidden)}
-        >
-          <ul {...stylex.props(styles.list)}>
-            {headings.map((heading) => (
-              <li key={heading.id}>
-                <a
-                  href={`#${heading.id}`}
-                  aria-current={heading.id === activeId ? "location" : undefined}
-                  onClick={() => setOpen(false)}
-                  {...stylex.props(
-                    styles.link,
-                    heading.level === 3 && styles.nestedLink,
-                    heading.id === activeId && styles.activeLink,
-                  )}
-                >
-                  {heading.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </div>
   );
@@ -250,15 +193,13 @@ function getWide() {
 
 const styles = stylex.create({
   rail: {
-    position: "absolute",
-    bottom: 0,
-    right: "var(--timvir-page-margin)",
-    zIndex: 70,
-    pointerEvents: "none",
+    display: "none",
 
     "@media (min-width: 91rem)": {
+      display: "block",
+      position: "absolute",
       gridColumn: "rc / rex",
-      right: "auto",
+      bottom: 0,
       left: 80,
       width: 250,
     },
@@ -268,84 +209,27 @@ const styles = stylex.create({
   }),
   sticky: {
     position: "sticky",
-    top: "calc(3rem + 16px)",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-end",
-
-    "@media (min-width: 48rem)": {
-      top: 24,
-    },
-  },
-  minimap: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "flex-end",
-    gap: 6,
-    maxHeight: "50vh",
-    overflow: "hidden",
-    paddingTop: 10,
-    paddingRight: 8,
-    paddingBottom: 10,
-    paddingLeft: 16,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--timvir-border-color)",
-    borderRadius: 6,
-    backgroundColor: "var(--timvir-background-color)",
-    cursor: "pointer",
-    pointerEvents: "auto",
-  },
-  line: {
-    display: "block",
-    flexShrink: 0,
-    width: 16,
-    height: 2,
-    borderRadius: 1,
-    backgroundColor: "var(--timvir-secondary-text-color)",
-    opacity: 0.5,
-  },
-  nestedLine: {
-    width: 10,
-  },
-  activeLine: {
-    backgroundColor: "var(--timvir-text-color)",
-    opacity: 1,
-  },
-  panel: {
-    width: 250,
+    top: 24,
+    display: "grid",
+    gridTemplateRows: "1fr",
     maxHeight: "calc(100vh - 48px)",
     overflowY: "auto",
-    pointerEvents: "auto",
-    transitionProperty: "opacity, visibility",
-    transitionDuration: "0.15s",
+    opacity: 1,
+    transitionProperty: "grid-template-rows, opacity",
+    transitionDuration: "0.25s",
+    transitionTimingFunction: "ease",
   },
-  floating: {
-    position: "absolute",
-    top: 0,
-    right: "100%",
-    paddingTop: 12,
-    paddingRight: 12,
-    paddingBottom: 12,
-    paddingLeft: 12,
-    borderWidth: 1,
-    borderStyle: "solid",
-    borderColor: "var(--timvir-border-color)",
-    borderRadius: 6,
-    backgroundColor: "var(--timvir-background-color)",
-    boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
-  },
-  hidden: {
-    visibility: "hidden",
+  hiddenSticky: {
+    gridTemplateRows: "0fr",
     opacity: 0,
   },
   list: {
+    minHeight: 0,
+    overflow: "hidden",
     margin: 0,
     padding: 0,
     listStyle: "none",
-    borderLeftWidth: 1,
-    borderLeftStyle: "solid",
-    borderLeftColor: "var(--timvir-border-color)",
+    boxShadow: "inset 1px 0 0 var(--timvir-border-color)",
   },
   link: {
     position: "relative",
@@ -371,7 +255,7 @@ const styles = stylex.create({
       position: "absolute",
       top: 5,
       bottom: 5,
-      left: -1.5,
+      left: 0,
       width: 2,
       borderRadius: 1,
       backgroundColor: "var(--timvir-text-color)",
