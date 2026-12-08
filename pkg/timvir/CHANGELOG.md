@@ -1,5 +1,15 @@
 # timvir
 
+## 0.4.0
+
+### Minor Changes
+
+- **Customize what the search dialog finds** ([#4125](https://github.com/timvir/timvir/pull/4125)) - The search dialog has a new look and is easier to customize. You can now plug in your own search, so readers find not only pages but also the sections, examples, and passages within them, and land right where the match is. Without any setup, the dialog searches the page titles as before.
+
+### Patch Changes
+
+- **Pick black or white text in `Swatch` automatically, whichever contrasts better with the swatch color. `contrastValue` still overrides it.** ([#4117](https://github.com/timvir/timvir/pull/4117)) -
+
 ## 0.3.1
 
 ### Patch Changes
