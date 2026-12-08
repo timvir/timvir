@@ -1,1 +1,1 @@
-export { defaultSearch, Search } from "./Search";
+export * from "./Search";

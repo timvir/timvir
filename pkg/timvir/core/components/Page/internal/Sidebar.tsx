@@ -16,10 +16,6 @@ interface Props extends Omit<React.ComponentPropsWithoutRef<"nav">, "className" 
   search?: {
     open: () => void;
     label?: React.ReactNode;
-    Component: React.ComponentType<{
-      open: boolean;
-      onClose: (ev: React.SyntheticEvent<HTMLElement>) => void;
-    }>;
   };
 }
 
