@@ -31,20 +31,31 @@ export const layoutStyles = stylex.create({
     gridAutoRows: "min-content",
     gridTemplateColumns: "[le] var(--timvir-page-margin) [lex lc] 1fr [rc rex] var(--timvir-page-margin) [re]",
 
+    /*
+     * StyleX does not preserve the order of rules with equal specificity, so the media
+     * queries that set 'gridTemplateColumns' must not overlap.
+     */
     "@media (min-width: 48rem)": {
       "--timvir-page-margin": "24px",
+    },
+
+    "@media (48rem <= width < 72rem)": {
       gridTemplateColumns:
         "[le] var(--timvir-page-margin) [lex] 1fr [lc] minmax(0, 48rem) [rc] 1fr [rex] var(--timvir-page-margin) [re]",
     },
 
-    "@media (min-width: 72rem)": {
+    "@media (72rem <= width < 90rem)": {
       gridTemplateColumns:
         "[le] 1fr var(--timvir-page-margin) [lex] minmax(0, 12rem) [lc] 48rem [rc] minmax(0, 12rem) [rex] var(--timvir-page-margin) 1fr [re]",
     },
 
-    "@media (min-width: 88rem)": {
+    /*
+     * The tracks before 'lc' and after 'toc-end' are identical, so the space left of the
+     * center column always equals the space right of the table of contents.
+     */
+    "@media (width >= 90rem)": {
       gridTemplateColumns:
-        "[le] minmax(0, 1fr) var(--timvir-page-margin) [lex] minmax(0, 12rem) [lc] 48rem [rc] minmax(0, 12rem) [rex] minmax(3rem, 1fr) 14rem var(--timvir-page-margin) [re]",
+        "[le] minmax(0, 1fr) var(--timvir-page-margin) [lex] minmax(0, 12rem) [lc] 48rem [rc] minmax(0, 12rem) [rex] 3rem [toc] 250px [toc-end] minmax(0, 12rem) var(--timvir-page-margin) minmax(0, 1fr) [re]",
     },
   },
 

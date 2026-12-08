@@ -13,7 +13,7 @@ export interface Heading {
  * Must match the breakpoint at which `layoutStyles.gridWithAside` reserves the column for
  * the expanded table of contents.
  */
-const wideQuery = "(min-width: 88rem)";
+const wideQuery = "(min-width: 90rem)";
 
 export interface OnThisPageProps {
   /**
@@ -122,7 +122,9 @@ export function OnThisPage(props: OnThisPageProps) {
       );
 
       for (const child of article.children) {
-        intersectionObserver.observe(child);
+        if (child !== rail) {
+          intersectionObserver.observe(child);
+        }
       }
     };
 
@@ -255,8 +257,10 @@ const styles = stylex.create({
     zIndex: 70,
     pointerEvents: "none",
 
-    "@media (min-width: 88rem)": {
-      width: "14rem",
+    "@media (min-width: 90rem)": {
+      gridColumn: "toc / toc-end",
+      right: 0,
+      width: 250,
     },
   },
   start: (start: number) => ({
@@ -309,7 +313,7 @@ const styles = stylex.create({
     opacity: 1,
   },
   panel: {
-    width: "14rem",
+    width: 250,
     maxHeight: "calc(100vh - 48px)",
     overflowY: "auto",
     pointerEvents: "auto",

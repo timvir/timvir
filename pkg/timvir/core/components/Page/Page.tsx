@@ -223,14 +223,11 @@ export function Page(props: Props) {
         />
 
         <div {...stylex.props(styles.contentContainer)}>
-          <div {...stylex.props(styles.article)}>
-            <div
-              ref={articleRef}
-              {...stylex.props(styles.content, headings.length > 0 ? layoutStyles.gridWithAside : layoutStyles.grid)}
-            >
-              {children}
-            </div>
-
+          <div
+            ref={articleRef}
+            {...stylex.props(styles.content, headings.length > 0 ? layoutStyles.gridWithAside : layoutStyles.grid)}
+          >
+            {children}
             <OnThisPage articleRef={articleRef} headings={headings} start={start} />
           </div>
 
@@ -301,10 +298,8 @@ const styles = stylex.create({
     flexDirection: "column",
     gridArea: "content",
   },
-  article: {
-    position: "relative",
-  },
   content: {
+    position: "relative",
     wordBreak: "break-word",
   },
 });
