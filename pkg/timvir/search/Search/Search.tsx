@@ -1,7 +1,7 @@
 import type * as React from "react";
 import type { Node } from "timvir/core";
 
-interface Props extends React.ComponentPropsWithRef<"div"> {
+interface SearchProps extends React.ComponentPropsWithRef<"div"> {
   open?: boolean;
   onClose?: (ev: React.SyntheticEvent<HTMLElement>) => void;
 
@@ -11,10 +11,18 @@ interface Props extends React.ComponentPropsWithRef<"div"> {
   }>;
 }
 
-export function Search(_props: Props) {
+/**
+ * @deprecated Renders nothing. The search dialog is built into `<Page>`, configure it
+ * with `search.provider`.
+ */
+export function Search(_props: SearchProps) {
   return null;
 }
 
+/**
+ * @deprecated Omit `search.provider` of `<Page>`, it searches the table of contents by
+ * default.
+ */
 export function defaultSearch(toc: readonly Node[]) {
   return {
     q: async (query: string) => {

@@ -1,44 +1,86 @@
 # Search
 
-Timvir provides hooks for integrating site-wide search functionality. It comes with
-a builtin search based on the Table Of Contents. To use more advanced search providers,
-such as [Algolia], you'll have to write the integration yourself.
+Timvir has a built-in search dialog.
+It lists the results that match the query, together with the location where each was found.
+On this site, the results are pages, headings, and blocks (Code, Exhibit, Viewport).
 
 To open the search, either:
 
-- Click on the «Quick Find» button in the sidebar, or
-- Press «CMD + P» anywhere on the page.
+- Click on the «Search docs» button in the sidebar, or
+- Press «CMD + K» or «CMD + P» anywhere on the page.
 
-## Builtin Search Provider
+With an empty query, the dialog lists the headings of the current page.
 
-The builtin search provider uses the _Table Of Contents_ as the search index. Because
-of that it is rather limited: you'll only be able search the page URLs and titles,
-but not within the page content.
+## Search Providers
 
-First install the dependency:
-
-```shell
-npm i @timvir/search
-```
-
-Then pass the `search` prop to the `<Page>` component:
+The dialog gets its results from a _search provider_, an object with a single `search` function.
+It receives the query and returns the results, best match first.
+Each result is a link to content that matches the query, e.g. a page, a section, or a block.
 
 ```typescript
-import { defaultSearch, Search } from "@timvir/search";
-import toc from "./toc";
+interface SearchProvider {
+  search(query: string, options: { signal: AbortSignal }): Promise<SearchResponse>;
+}
 
-export default function Wrapper({ children }) {
-  return (
-    <Page
-      …
-      search={{
-        Component: (props) => (
-          <Search {...props} {...defaultSearch(toc)} />
-        ),
-      }}
-    />
-  );
+interface SearchResponse {
+  results: SearchResult[];
+}
+
+interface SearchResult {
+  url: string;
+  context: string[];
+  text: string;
+  icon?: React.ReactNode;
 }
 ```
 
+The `signal` is aborted when the user changes the query before the results arrive.
+The dialog does not call the provider while the query is empty.
+
+Each result is shown on one line: the `icon`, then the `context` labels, then the `text`.
+The dialog shows the `context` and `text` as they are, without highlighting the query.
+The `context` says where the result is, e.g. the title of the page and the heading of the section, and is empty for a page.
+The `text` is the result itself, e.g. a heading, a caption, or an excerpt of a paragraph that contains the query.
+
+The `url` of a result must be a valid URL, relative or absolute.
+To link to a spot on the page, it can include a hash with the `id` of an element, and a [text fragment] (`#id:~:text=…`) that the browser highlights.
+
+Pass the provider to the `<Page>` component:
+
+```typescript
+<Page search={{ provider }} … />
+```
+
+Without a provider, Timvir searches the page titles in the table of contents.
+
+A provider can send the query to an API route, and use any search engine on the server (e.g. [Algolia] or a vector search).
+The provider runs in the browser, so it can add the icons to the JSON that the server returns:
+
+```typescript
+const icons = {
+  page: <FileTextIcon role="img" aria-label="Page" />,
+  token: <PaletteIcon role="img" aria-label="Token" />,
+};
+
+const provider = {
+  search: async (query, { signal }) => {
+    const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal });
+    const { results } = await res.json();
+    return { results: results.map((result) => ({ ...result, icon: icons[result.kind] })) };
+  },
+};
+```
+
+This site searches a search index in the browser, which it builds from the MDX sources with a [route handler](https://github.com/timvir/timvir/blob/main/src/app/api/search/index/route.ts) that `next build` prerenders.
+That search provider is not part of the `timvir` package yet.
+
+## Icons
+
+The `icon` of a result shows what kind of thing it is, e.g. a page, a heading, or a code block.
+Use a 16×16 px icon that draws with `currentColor`, so it matches the size and color of the built-in icons.
+
+The dialog does not show the icon's label, so give the icon an accessible name (e.g. `role="img"` and `aria-label` on an SVG).
+Screen readers announce it before the text of the result.
+
 [Algolia]: https://www.algolia.com/
+[text fragment]: https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments

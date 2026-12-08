@@ -32,10 +32,7 @@ const config: KnipConfig = {
          * Actually used in pkg/mdx and pkg/timvir.
          */
         "bytestring",
-        "mdast-util-from-markdown",
-        "mdast-util-mdx",
         "shiki",
-        "unist-util-visit",
 
         "@stylexswc/turbopack-plugin",
       ],
@@ -82,7 +79,6 @@ const config: KnipConfig = {
          */
         "blocks/*/samples/**/*.tsx",
         "core/components/*/samples/*.tsx",
-        "search/*/samples/*.tsx",
 
         /*
          * FIXME: An entry point, but not exported (thus unreachable to users of
