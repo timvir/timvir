@@ -56,6 +56,14 @@ export function OnThisPage(props: OnThisPageProps) {
       const { top, bottom } = sticky.getBoundingClientRect();
       const covered: Array<[number, number]> = [];
       for (const element of candidates) {
+        /*
+         * Empty elements, such as the spacer that '<Viewport>' places below itself, draw
+         * nothing that the table of contents could collide with.
+         */
+        if (!element.hasChildNodes()) {
+          continue;
+        }
+
         const rect = element.getBoundingClientRect();
         if (rect.top < bottom && rect.bottom > top) {
           covered.push([rect.top - top, rect.bottom - top]);
@@ -192,14 +200,26 @@ function coverMask(covered: Array<[number, number]>): string | undefined {
     return undefined;
   }
 
-  const stops = covered
-    .sort(([a], [b]) => a - b)
-    .flatMap(([top, bottom]) => [
-      `black ${top - fade}px`,
-      `transparent ${top}px`,
-      `transparent ${bottom}px`,
-      `black ${bottom + fade}px`,
-    ]);
+  /*
+   * Ranges whose fades would overlap are merged, because gradient stops that are out of
+   * order are clamped by the browser, which shows up as stray bands in the mask.
+   */
+  const merged: Array<[number, number]> = [];
+  for (const [top, bottom] of [...covered].sort(([a], [b]) => a - b)) {
+    const last = merged.at(-1);
+    if (last && top - fade <= last[1] + fade) {
+      last[1] = Math.max(last[1], bottom);
+    } else {
+      merged.push([top, bottom]);
+    }
+  }
+
+  const stops = merged.flatMap(([top, bottom]) => [
+    `black ${top - fade}px`,
+    `transparent ${top}px`,
+    `transparent ${bottom}px`,
+    `black ${bottom + fade}px`,
+  ]);
 
   return `linear-gradient(to bottom, black 0px, ${stops.join(", ")})`;
 }
