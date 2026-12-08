@@ -223,16 +223,13 @@ export function Page(props: Props) {
         />
 
         <div {...stylex.props(styles.contentContainer)}>
-          <div
-            ref={articleRef}
-            {...stylex.props(styles.content, headings.length > 0 ? layoutStyles.gridWithAside : layoutStyles.grid)}
-          >
+          <div ref={articleRef} {...stylex.props(styles.content, layoutStyles.gridWithAside)}>
             {children}
             <OnThisPage articleRef={articleRef} headings={headings} start={start} />
           </div>
 
           <div {...stylex.props(styles.marginTopAuto)}>
-            <NavigationFooter navigation={navigation} toc={toc} />
+            <NavigationFooter navigation={navigation} toc={toc} grid={layoutStyles.gridWithAside} />
 
             {Footer && <Footer />}
           </div>

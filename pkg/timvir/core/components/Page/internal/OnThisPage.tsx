@@ -212,7 +212,6 @@ export function OnThisPage(props: OnThisPageProps) {
           id={panelId}
           {...stylex.props(styles.panel, collapsed && styles.floating, !panelVisible && styles.hidden)}
         >
-          <div {...stylex.props(styles.title)}>On this page</div>
           <ul {...stylex.props(styles.list)}>
             {headings.map((heading) => (
               <li key={heading.id}>
@@ -339,23 +338,22 @@ const styles = stylex.create({
     visibility: "hidden",
     opacity: 0,
   },
-  title: {
-    marginBottom: 8,
-    fontSize: "0.8125rem",
-    fontWeight: 500,
-    color: "var(--timvir-text-color)",
-  },
   list: {
     margin: 0,
     padding: 0,
     listStyle: "none",
+    borderLeftWidth: 1,
+    borderLeftStyle: "solid",
+    borderLeftColor: "var(--timvir-border-color)",
   },
   link: {
+    position: "relative",
     display: "block",
-    paddingTop: 4,
-    paddingBottom: 4,
-    fontSize: "0.8125rem",
-    lineHeight: 1.4,
+    paddingTop: 5,
+    paddingBottom: 5,
+    paddingLeft: 14,
+    fontSize: "0.875rem",
+    lineHeight: 1.25,
     color: "var(--timvir-secondary-text-color)",
     textDecoration: "none",
     ":hover": {
@@ -363,9 +361,19 @@ const styles = stylex.create({
     },
   },
   nestedLink: {
-    paddingLeft: 12,
+    paddingLeft: 26,
   },
   activeLink: {
     color: "var(--timvir-text-color)",
+    "::before": {
+      content: '""',
+      position: "absolute",
+      top: 5,
+      bottom: 5,
+      left: -1.5,
+      width: 2,
+      borderRadius: 1,
+      backgroundColor: "var(--timvir-text-color)",
+    },
   },
 });
