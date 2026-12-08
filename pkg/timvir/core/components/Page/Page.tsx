@@ -297,6 +297,7 @@ const styles = stylex.create({
   },
   content: {
     position: "relative",
+    isolation: "isolate",
     wordBreak: "break-word",
   },
 });

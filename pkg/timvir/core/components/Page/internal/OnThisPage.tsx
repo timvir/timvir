@@ -34,18 +34,16 @@ export function OnThisPage(props: OnThisPageProps) {
 
   const railRef = React.useRef<HTMLDivElement>(null);
   const stickyRef = React.useRef<HTMLElement>(null);
-  const listRef = React.useRef<HTMLUListElement>(null);
 
   const wide = React.useSyncExternalStore(subscribeWide, getWide, () => false);
-  const [hidden, setHidden] = React.useState(true);
+  const [mask, setMask] = React.useState<string>();
   const [activeId, setActiveId] = React.useState<string>();
 
   React.useEffect(() => {
     const article = articleRef.current;
     const rail = railRef.current;
     const sticky = stickyRef.current;
-    const list = listRef.current;
-    if (!wide || !article || !rail || !sticky || !list) {
+    if (!wide || !article || !rail || !sticky) {
       return;
     }
 
@@ -55,22 +53,15 @@ export function OnThisPage(props: OnThisPageProps) {
     const update = () => {
       frame = 0;
 
-      /*
-       * The list's 'scrollHeight' is its full height even while it is collapsed, so hiding
-       * the table of contents does not change the area that is checked for overlap.
-       */
-      const top = sticky.getBoundingClientRect().top;
-      const bottom = top + list.scrollHeight;
-
-      let nextHidden = false;
+      const { top, bottom } = sticky.getBoundingClientRect();
+      const covered: Array<[number, number]> = [];
       for (const element of candidates) {
         const rect = element.getBoundingClientRect();
         if (rect.top < bottom && rect.bottom > top) {
-          nextHidden = true;
-          break;
+          covered.push([rect.top - top, rect.bottom - top]);
         }
       }
-      setHidden(nextHidden);
+      setMask(coverMask(covered));
 
       const threshold = window.innerHeight / 4;
       let nextActiveId = headings[0]?.id;
@@ -154,10 +145,9 @@ export function OnThisPage(props: OnThisPageProps) {
       <nav
         ref={stickyRef}
         aria-label="On this page"
-        {...stylex.props(styles.sticky, hidden && styles.hiddenSticky)}
-        inert={hidden}
+        {...stylex.props(styles.sticky, mask !== undefined && styles.mask(mask))}
       >
-        <ul ref={listRef} {...stylex.props(styles.list)}>
+        <ul {...stylex.props(styles.list)}>
           {headings.map((heading) => (
             <li key={heading.id}>
               <a
@@ -191,6 +181,29 @@ function getWide() {
   return window.matchMedia(wideQuery).matches;
 }
 
+const fade = 32;
+
+/**
+ * Returns a mask that hides the given vertical ranges (in pixels from the top of the masked
+ * element), with a gradient of 'fade' pixels above and below each range.
+ */
+function coverMask(covered: Array<[number, number]>): string | undefined {
+  if (covered.length === 0) {
+    return undefined;
+  }
+
+  const stops = covered
+    .sort(([a], [b]) => a - b)
+    .flatMap(([top, bottom]) => [
+      `black ${top - fade}px`,
+      `transparent ${top}px`,
+      `transparent ${bottom}px`,
+      `black ${bottom + fade}px`,
+    ]);
+
+  return `linear-gradient(to bottom, black 0px, ${stops.join(", ")})`;
+}
+
 const styles = stylex.create({
   rail: {
     display: "none",
@@ -199,6 +212,7 @@ const styles = stylex.create({
       display: "block",
       position: "absolute",
       gridColumn: "rc / rex",
+      zIndex: -1,
       bottom: 0,
       left: 80,
       width: 250,
@@ -210,22 +224,13 @@ const styles = stylex.create({
   sticky: {
     position: "sticky",
     top: 24,
-    display: "grid",
-    gridTemplateRows: "1fr",
     maxHeight: "calc(100vh - 48px)",
     overflowY: "auto",
-    opacity: 1,
-    transitionProperty: "grid-template-rows, opacity",
-    transitionDuration: "0.25s",
-    transitionTimingFunction: "ease",
   },
-  hiddenSticky: {
-    gridTemplateRows: "0fr",
-    opacity: 0,
-  },
+  mask: (maskImage: string) => ({
+    maskImage,
+  }),
   list: {
-    minHeight: 0,
-    overflow: "hidden",
     margin: 0,
     padding: 0,
     listStyle: "none",
