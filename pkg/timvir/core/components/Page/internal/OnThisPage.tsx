@@ -10,10 +10,10 @@ export interface Heading {
 }
 
 /**
- * Must match the breakpoint at which `layoutStyles.gridWithAside` reserves the column for
+ * Must match the breakpoint at which `layoutStyles.gridWithAside` reserves the space for
  * the expanded table of contents.
  */
-const wideQuery = "(min-width: 90rem)";
+const wideQuery = "(min-width: 91rem)";
 
 export interface OnThisPageProps {
   /**
@@ -256,9 +256,10 @@ const styles = stylex.create({
     zIndex: 70,
     pointerEvents: "none",
 
-    "@media (min-width: 90rem)": {
-      gridColumn: "toc / toc-end",
-      right: 0,
+    "@media (min-width: 91rem)": {
+      gridColumn: "rc / rex",
+      right: "auto",
+      left: 80,
       width: 250,
     },
   },

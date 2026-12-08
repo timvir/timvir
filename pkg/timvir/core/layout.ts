@@ -44,18 +44,19 @@ export const layoutStyles = stylex.create({
         "[le] var(--timvir-page-margin) [lex] 1fr [lc] minmax(0, 48rem) [rc] 1fr [rex] var(--timvir-page-margin) [re]",
     },
 
-    "@media (72rem <= width < 90rem)": {
+    "@media (72rem <= width < 91rem)": {
       gridTemplateColumns:
         "[le] 1fr var(--timvir-page-margin) [lex] minmax(0, 12rem) [lc] 48rem [rc] minmax(0, 12rem) [rex] var(--timvir-page-margin) 1fr [re]",
     },
 
     /*
-     * The tracks before 'lc' and after 'toc-end' are identical, so the space left of the
-     * center column always equals the space right of the table of contents.
+     * The table of contents is placed at a fixed offset from 'rc' (80px gap + 250px width),
+     * independent of the extended column, which may reach into it. The 330px track keeps
+     * the space right of the table of contents equal to the space left of 'lc'.
      */
-    "@media (width >= 90rem)": {
+    "@media (width >= 91rem)": {
       gridTemplateColumns:
-        "[le] minmax(0, 1fr) var(--timvir-page-margin) [lex] minmax(0, 12rem) [lc] 48rem [rc] minmax(0, 12rem) [rex] 3rem [toc] 250px [toc-end] minmax(0, 12rem) var(--timvir-page-margin) minmax(0, 1fr) [re]",
+        "[le] minmax(0, 1fr) var(--timvir-page-margin) [lex] minmax(0, 12rem) [lc] 48rem [rc] minmax(0, 12rem) [rex] 330px var(--timvir-page-margin) minmax(0, 1fr) [re]",
     },
   },
 
