@@ -108,17 +108,14 @@ export function PseudoStateGallery(props: Props) {
       {...rootStyleProps}
       className={cx(!settled && "timvir-unsettled", className, rootStyleProps.className)}
     >
-      {states.map((state) => {
-        const label = labelOf(state);
-        return (
-          <div key={label} {...stylex.props(styles.item, layout === "row" && styles.rowItem)}>
-            <div {...stylex.props(typography.base, styles.label)}>{label}</div>
-            <div className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}>
-              {children}
-            </div>
+      {states.map((state, index) => (
+        <div key={index} {...stylex.props(styles.item, layout === "row" && styles.rowItem)}>
+          <div {...stylex.props(typography.base, styles.label)}>{labelOf(state)}</div>
+          <div className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}>
+            {children}
           </div>
-        );
-      })}
+        </div>
+      ))}
     </Root>
   );
 }
