@@ -96,15 +96,20 @@ function visitRules(rules: CSSRuleList, stats: Stats) {
 /*
  * Browsers draw the default focus ring from the user agent stylesheet, which
  * isn't in document.styleSheets and can't be rewritten. This rule emulates it
- * with zero specificity, so any outline the page sets wins, as it would over
- * the user agent stylesheet.
+ * with zero specificity, in a layer that the style element (prepended to
+ * <head>) declares before any of the page's layers, so any outline the page
+ * sets wins, as it would over the user agent stylesheet. Unlayered, the rule
+ * would override outlines set inside layers (StyleX, Tailwind).
  */
 const focusRingCSS = (() => {
   const focusable = `:is(a[href], button, input, select, textarea, summary, [tabindex])`;
   const cls = `.${stateClassPrefix}focus-visible`;
   const target = `[${targetAttribute}]`;
-  return `:where(${cls} ${target}${focusable}, ${cls}:not(:has(${target})) > ${focusable}) { outline: auto 1px -webkit-focus-ring-color; }
-@supports not (color: -webkit-focus-ring-color) { :where(${cls} ${target}${focusable}, ${cls}:not(:has(${target})) > ${focusable}) { outline: auto 1px; } }`;
+  const selector = `:where(${cls} ${target}${focusable}, ${cls}:not(:has(${target})) > ${focusable})`;
+  return `@layer timvir-pseudo-state-gallery {
+${selector} { outline: auto 1px -webkit-focus-ring-color; }
+@supports not (color: -webkit-focus-ring-color) { ${selector} { outline: auto 1px; } }
+}`;
 })();
 
 let subscribers = 0;
@@ -142,7 +147,7 @@ function start(document: Document) {
     style = document.createElement("style");
     style.dataset.timvirPseudoStateGalleryStyle = "";
     style.textContent = focusRingCSS;
-    document.head.append(style);
+    document.head.prepend(style);
   }
 
   run(document);

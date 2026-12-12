@@ -12,7 +12,7 @@ import { subscribe } from "./internal/stylesheets";
  */
 const Root = "div";
 
-interface Props extends React.ComponentPropsWithRef<typeof Root> {
+interface Props extends React.ComponentPropsWithoutRef<typeof Root> {
   /**
    * The states in which the children are rendered, in order. Pass an array
    * to combine states, e.g. `["hover", "focus-visible"]`.
@@ -46,11 +46,14 @@ export function PseudoStateGallery(props: Props) {
 
     /*
      * Wait for transitions which the forced states started, so that
-     * screenshots don't capture them half-way.
+     * screenshots don't capture them half-way. Paused and infinite
+     * animations never finish and are not waited for.
      */
     let cancelled = false;
     requestAnimationFrame(() => {
-      const animations = rootRef.current?.getAnimations({ subtree: true }) ?? [];
+      const animations = (rootRef.current?.getAnimations({ subtree: true }) ?? []).filter(
+        (a) => a.playState === "running" && a.effect?.getComputedTiming().endTime !== Infinity,
+      );
       Promise.allSettled(animations.map((a) => a.finished)).then(() => {
         if (!cancelled) {
           setSettled(true);
