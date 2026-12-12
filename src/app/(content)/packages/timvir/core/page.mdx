@@ -1,0 +1,121 @@
+# timvir/core
+
+The page layout of Timvir, and the hooks that blocks use to integrate with it.
+
+```tsx
+import { Page } from "timvir/core";
+```
+
+## Page
+
+The component that wraps every Timvir page.
+It renders the sidebar, the content grid, and the navigation footer, and opens the search dialog on Cmd+K or Cmd+P.
+It provides the context that blocks and the hooks of this module read.
+
+See the [component documentation](/docs/components/Page) for its props.
+
+## Footer
+
+A footer with groups of links, which you can pass to the `Footer` prop of `<Page>`.
+
+See the [component documentation](/docs/components/Footer) for its props.
+
+## Node
+
+```tsx
+interface Node {
+  readonly icon?: React.ReactElement<{ className?: string }>;
+  readonly label: string;
+  readonly path?: string;
+  readonly children?: readonly Node[];
+}
+```
+
+An entry in the table of contents, which you pass to the `toc` prop of `<Page>`.
+The sidebar renders it as a link to `path`, or as a label without a link if it has no `path`.
+
+## layoutStyles
+
+```tsx
+const layoutStyles: {
+  grid: StyleXStyles;
+  block: StyleXStyles;
+  extendedWidth: StyleXStyles;
+  fullWidth: StyleXStyles;
+};
+```
+
+The [StyleX](https://stylexjs.com) styles that place elements on the page grid.
+`<Page>` applies `grid` to the element that contains the page content.
+Apply `grid` yourself only to replicate that grid in your own components.
+
+- `block` places an element in the center column, at the width of the text, with a bottom margin.
+- `extendedWidth` widens the element into the margins on either side of the center column.
+- `fullWidth` widens the element to the edges of the page.
+
+Combine `block` with one of the width styles:
+
+```tsx
+<div {...stylex.props(layoutStyles.block, layoutStyles.extendedWidth)} />
+```
+
+## useContext
+
+Returns the context that `<Page>` provides: the `navigation` and `blocks` configuration, the table of contents, and the components that render the Markdown elements.
+Throws if it is called outside of `<Page>`.
+
+## useArticleComponents
+
+```tsx
+function useArticleComponents(): typeof builtins;
+```
+
+Returns the components that render the Markdown elements: the ones from [timvir/builtins](/packages/timvir/builtins), overridden by the `mdxComponents` prop of `<Page>`.
+Use them in your own blocks, so that the elements look the same as the rest of the page.
+
+```tsx
+const components = useArticleComponents();
+
+return <components.p>Lorem ipsum</components.p>;
+```
+
+## useBlock
+
+```tsx
+function useBlock<P extends { id?: string }>(props: P): {
+  props: P;
+  hasOverrides: boolean;
+  reset: () => void;
+  bus: Bus;
+  mailbox: Source<Message>;
+};
+```
+
+Lets a block receive overrides of its props while the page is open.
+Pass the props of the block, and render the returned `props` instead.
+A block only receives overrides if it has an `id`.
+
+`hasOverrides` is `true` while any prop is overridden, and `reset` removes all overrides.
+
+## useMailbox
+
+```tsx
+function useMailbox(id?: string): Source<Message>;
+```
+
+Returns a [wonka](https://wonka.kitten.sh) source of the messages that are sent to the block with the given `id`.
+`useBlock` uses it to receive the overrides.
+
+## Deprecated
+
+### grid, extendedWidth, fullWidth, noLayout
+
+```tsx
+const grid: string;
+const extendedWidth: string;
+const fullWidth: string;
+const noLayout: string;
+```
+
+Empty strings, kept so that existing imports still compile.
+Use `layoutStyles` instead.
