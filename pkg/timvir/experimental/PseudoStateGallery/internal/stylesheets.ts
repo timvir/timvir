@@ -168,7 +168,7 @@ function start(document: Document) {
 
   const observer = new MutationObserver(schedule);
   observer.observe(document.head, { childList: true, subtree: true, characterData: true });
-  observer.observe(document.body, { childList: true });
+  observer.observe(document.body, { childList: true, subtree: true });
 
   /*
    * A <link> has no rules until it has loaded. Load events don't bubble,
