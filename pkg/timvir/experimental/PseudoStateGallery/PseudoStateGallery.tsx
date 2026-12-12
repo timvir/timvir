@@ -4,15 +4,13 @@ import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
 import { typography } from "../../core/styles";
 import { cx } from "../../internal/cx";
-import { type PseudoClass, stateClassPrefix } from "./internal/selector";
+import { pseudoClassesOf, type State, stateClassPrefix } from "./internal/states";
 import { subscribe } from "./internal/stylesheets";
 
 /**
  * The underlying DOM element which is rendered by this component.
  */
 const Root = "div";
-
-type State = "default" | PseudoClass | readonly PseudoClass[];
 
 interface Props extends React.ComponentPropsWithRef<typeof Root> {
   /**
@@ -36,35 +34,6 @@ interface Props extends React.ComponentPropsWithRef<typeof Root> {
 }
 
 const defaultStates: readonly State[] = ["default", "hover", "focus-visible", "active"];
-
-/*
- * Pseudo-classes that are always true when the key is: a focus-visible
- * element is also focused, and an element under a pressed pointer is also
- * hovered.
- */
-const implied: Record<PseudoClass, readonly PseudoClass[]> = {
-  hover: [],
-  active: ["hover"],
-  focus: ["focus-within"],
-  "focus-visible": ["focus", "focus-within"],
-  "focus-within": [],
-};
-
-function pseudoClassesOf(state: State): PseudoClass[] {
-  if (state === "default") {
-    return [];
-  }
-
-  const set = new Set<PseudoClass>();
-  for (const p of typeof state === "string" ? [state] : state) {
-    set.add(p);
-    for (const q of implied[p]) {
-      set.add(q);
-    }
-  }
-
-  return [...set];
-}
 
 export function PseudoStateGallery(props: Props) {
   const { states = defaultStates, layout = "row", children, className, ...rest } = props;

@@ -1,6 +1,8 @@
 const pseudoClasses = ["hover", "active", "focus", "focus-visible", "focus-within"] as const;
 
-export type PseudoClass = (typeof pseudoClasses)[number];
+type PseudoClass = (typeof pseudoClasses)[number];
+
+export type State = "default" | PseudoClass | readonly PseudoClass[];
 
 export const stateClassPrefix = "timvir-pseudo-";
 
@@ -18,6 +20,35 @@ const matchesAncestors: Record<PseudoClass, boolean> = {
   "focus-visible": false,
   "focus-within": true,
 };
+
+/*
+ * Pseudo-classes that are always true when the key is: a focus-visible
+ * element is also focused, and an element under a pressed pointer is also
+ * hovered.
+ */
+const implied: Record<PseudoClass, readonly PseudoClass[]> = {
+  hover: [],
+  active: ["hover"],
+  focus: ["focus-within"],
+  "focus-visible": ["focus", "focus-within"],
+  "focus-within": [],
+};
+
+export function pseudoClassesOf(state: State): PseudoClass[] {
+  if (state === "default") {
+    return [];
+  }
+
+  const set = new Set<PseudoClass>();
+  for (const p of typeof state === "string" ? [state] : state) {
+    set.add(p);
+    for (const q of implied[p]) {
+      set.add(q);
+    }
+  }
+
+  return [...set];
+}
 
 const legacyPseudoElements = new Set(["before", "after", "first-line", "first-letter"]);
 

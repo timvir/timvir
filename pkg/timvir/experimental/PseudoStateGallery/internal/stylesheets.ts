@@ -1,4 +1,4 @@
-import { rewriteSelector, stateClassPrefix, targetAttribute } from "./selector";
+import { rewriteSelector, stateClassPrefix, targetAttribute } from "./states";
 
 interface Stats {
   rules: number;
