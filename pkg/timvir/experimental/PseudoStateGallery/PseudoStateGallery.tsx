@@ -66,10 +66,6 @@ function pseudoClassesOf(state: State): PseudoClass[] {
   return [...set];
 }
 
-function labelOf(state: State): string {
-  return typeof state === "string" ? state : state.join(" + ");
-}
-
 export function PseudoStateGallery(props: Props) {
   const { states = defaultStates, layout = "row", children, className, ...rest } = props;
 
@@ -110,7 +106,9 @@ export function PseudoStateGallery(props: Props) {
     >
       {states.map((state, index) => (
         <div key={index} {...stylex.props(styles.item, layout === "row" && styles.rowItem)}>
-          <div {...stylex.props(typography.base, styles.label)}>{labelOf(state)}</div>
+          <div {...stylex.props(typography.base, styles.label)}>
+            {typeof state === "string" ? state : state.join(" + ")}
+          </div>
           <div className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}>
             {children}
           </div>
