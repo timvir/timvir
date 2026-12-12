@@ -1,5 +1,5 @@
 ---
-"timvir": minor
+"timvir": patch
 ---
 
 Show the hover, focus and active styles of a component side by side
