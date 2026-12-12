@@ -12,10 +12,8 @@ pnpm add @timvir/mdx
 
 The modules are ES modules.
 
-| Module                                    | Contents                                     |
-| ----------------------------------------- | -------------------------------------------- |
-| `@timvir/mdx`                             | The plugin, as the named export `remarkPlugin` |
-| [@timvir/mdx/remark](/packages/mdx/remark) | The plugin, as the default export            |
+- [@timvir/mdx](#@timvirmdx): the plugin, as the named export `remarkPlugin`.
+- [@timvir/mdx/remark](/packages/mdx/remark): the plugin, as the default export.
 
 Both modules export the same plugin.
 Use `@timvir/mdx/remark` where a tool expects a module whose default export is the plugin, e.g. the options of `@next/mdx`.

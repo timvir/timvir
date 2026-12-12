@@ -9,7 +9,7 @@ const pagesDir = import.meta.dirname;
 /**
  * Modules that are in the 'exports' map of a package, but are not public API.
  */
-const internal = new Set(["timvir/bus", "timvir/context"]);
+const internal = new Set(["timvir/bus", "timvir/context", "timvir/hooks"]);
 
 const packages = fs
   .readdirSync(path.join(root, "pkg"), { withFileTypes: true })

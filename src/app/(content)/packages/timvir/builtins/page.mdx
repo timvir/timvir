@@ -8,18 +8,16 @@ import * as builtins from "timvir/builtins";
 
 Each export is named after the HTML element that it renders, and takes the props of that element.
 
-| Export                                | Element                                                         |
-| ------------------------------------- | --------------------------------------------------------------- |
-| `h1`                                  | Heading                                                         |
-| `h2`, `h3`, `h4`                      | Heading with a link to itself, whose id is derived from its text |
-| `p`                                   | Paragraph                                                       |
-| `a`                                   | Link                                                            |
-| `ul`, `ol`                            | List                                                            |
-| `blockquote`                          | Quote                                                           |
-| `code`                                | Inline code                                                     |
-| `hr`                                  | Horizontal rule                                                 |
-| `table`, `thead`, `tbody`, `tr`, `th`, `td` | Table                                                     |
-| `button`                              | Button, not produced by Markdown                                |
+- `h1`: heading.
+- `h2`, `h3`, `h4`: heading with a link to itself, whose id is derived from its text.
+- `p`: paragraph.
+- `a`: link.
+- `ul`, `ol`: list.
+- `blockquote`: quote.
+- `code`: inline code.
+- `hr`: horizontal rule.
+- `table`, `thead`, `tbody`, `tr`, `th`, `td`: table.
+- `button`: button, not produced by Markdown.
 
 There is no component for `pre`.
 Code blocks are unstyled unless you map `pre` to the [`<Code>`](/blocks/Code) block.

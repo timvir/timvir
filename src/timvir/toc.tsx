@@ -18,7 +18,6 @@ export default [
           { label: "timvir/core", path: "/packages/timvir/core" },
           { label: "timvir/blocks", path: "/packages/timvir/blocks" },
           { label: "timvir/builtins", path: "/packages/timvir/builtins" },
-          { label: "timvir/hooks", path: "/packages/timvir/hooks" },
           { label: "timvir/search", path: "/packages/timvir/search" },
         ],
       },
