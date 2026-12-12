@@ -23,7 +23,9 @@ const external = [
  * The modules listed in the 'exports' map in package.json.
  */
 const input = [
-  ...["blocks", "builtins", "bus", "context", "core", "hooks", "search"].map((name) => `${root}/${name}/index.ts`),
+  ...["blocks", "builtins", "bus", "context", "core", "experimental", "hooks", "search"].map(
+    (name) => `${root}/${name}/index.ts`,
+  ),
   ...fs
     .readdirSync(`${root}/blocks`)
     .filter((name) => name.match(/^[A-Z]/))

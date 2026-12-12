@@ -60,6 +60,7 @@ const config: KnipConfig = {
         "bus/index.ts",
         "context/index.ts",
         "core/index.ts",
+        "experimental/index.ts",
         "hooks/index.ts",
         "search/index.ts",
 
@@ -79,6 +80,7 @@ const config: KnipConfig = {
          */
         "blocks/*/samples/**/*.tsx",
         "core/components/*/samples/*.tsx",
+        "experimental/*/samples/**/*.tsx",
 
         /*
          * FIXME: An entry point, but not exported (thus unreachable to users of

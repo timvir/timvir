@@ -9,6 +9,7 @@ const urls = [
   "/blocks/Message",
   "/blocks/Swatch",
   "/blocks/WebLink",
+  "/experimental/PseudoStateGallery",
 ];
 
 function sanitizeTitle(s: string): string {

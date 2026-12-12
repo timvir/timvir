@@ -1,0 +1,29 @@
+# timvir/blocks/Arbitrary
+
+The `<Arbitrary>` block, and the hook that reads its seed.
+
+```tsx
+import { Arbitrary, useContext } from "timvir/blocks/Arbitrary";
+```
+
+## Arbitrary
+
+Renders its children in an `<Exhibit>`, together with an input field and a button that control a random seed.
+The children read the seed with `useContext`.
+
+See the [component documentation](/blocks/Arbitrary) for its props.
+
+## useContext
+
+```tsx
+function useContext(): { seed: number };
+```
+
+Returns the seed of the closest `<Arbitrary>`.
+Use it to initialize a pseudorandom number generator, so that the reader can reproduce what the children render.
+
+```tsx
+const { seed } = useContext();
+```
+
+Outside of `<Arbitrary>`, the seed is `0`.

@@ -1,0 +1,33 @@
+# @timvir/mdx
+
+![npm](https://img.shields.io/npm/v/@timvir/mdx?style=for-the-badge)
+
+A [remark](https://github.com/remarkjs/remark) plugin that lets MDX files render the samples of a component, or show their source code.
+
+```sh
+pnpm add @timvir/mdx
+```
+
+## Modules
+
+The modules are ES modules.
+
+- [@timvir/mdx](#@timvirmdx): the plugin, as the named export `remarkPlugin`.
+- [@timvir/mdx/remark](/packages/mdx/remark): the plugin, as the default export.
+
+Both modules export the same plugin.
+Use `@timvir/mdx/remark` where a tool expects a module whose default export is the plugin, e.g. the options of `@next/mdx`.
+
+## @timvir/mdx
+
+### remarkPlugin
+
+```tsx
+function remarkPlugin(): (tree: Root, file: VFile) => Promise<Root>;
+```
+
+See [@timvir/mdx/remark](/packages/mdx/remark) for what the plugin does.
+
+```tsx
+import { remarkPlugin } from "@timvir/mdx";
+```
