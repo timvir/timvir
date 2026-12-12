@@ -103,7 +103,6 @@ export function PseudoStateGallery(props: Props) {
 
   return (
     <Root
-      data-timvir-pseudo-state-gallery
       ref={rootRef}
       {...rest}
       {...rootStyleProps}
@@ -112,18 +111,9 @@ export function PseudoStateGallery(props: Props) {
       {states.map((state) => {
         const label = labelOf(state);
         return (
-          <div
-            key={label}
-            data-timvir-pseudo-state-gallery-item
-            {...stylex.props(styles.item, layout === "row" && styles.rowItem)}
-          >
-            <div data-timvir-pseudo-state-gallery-label {...stylex.props(typography.base, styles.label)}>
-              {label}
-            </div>
-            <div
-              data-timvir-pseudo-state-gallery-frame
-              className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}
-            >
+          <div key={label} {...stylex.props(styles.item, layout === "row" && styles.rowItem)}>
+            <div {...stylex.props(typography.base, styles.label)}>{label}</div>
+            <div className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}>
               {children}
             </div>
           </div>
