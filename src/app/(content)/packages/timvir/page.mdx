@@ -1,26 +1,30 @@
 # timvir
 
-![npm (scoped)](https://img.shields.io/npm/v/timvir?style=for-the-badge)
-![GitHub Workflow Status](https://img.shields.io/github/workflow/status/timvir/timvir/Validate?style=for-the-badge)
+![npm](https://img.shields.io/npm/v/timvir?style=for-the-badge)
 
-## Exposed Modules
+The main package.
+It contains the page layout, the blocks that you place on pages, and the components that render the Markdown elements.
 
-- timvir/core <span style={{ opacity: 0.5 }}>(esm)</span>
-- timvir/styles.css <span style={{ opacity: 0.5 }}>(css)</span>
-- timvir/blocks <span style={{ opacity: 0.5 }}>(esm)</span>
+```sh
+pnpm add timvir
+```
 
-## Exports
+## Modules
 
-- timvir/blocks
-  - [Code](/docs/components/Code)
-  - [ColorBar](/docs/components/ColorBar)
-  - [ColorBook](/docs/components/ColorBook)
-  - [Cover](/docs/components/Cover)
-  - [Exhibit](/docs/components/Exhibit)
-  - [Font](/docs/components/Font)
-  - [Grid](/docs/components/Grid)
-  - [Icon](/docs/components/Icon)
-  - [Message](/docs/components/Message)
-  - [Swatch](/docs/components/Swatch)
-  - [Viewport](/docs/components/Viewport)
-  - [WebLink](/docs/components/WebLink)
+The modules are ES modules, except for the stylesheet.
+
+- [timvir/core](/packages/timvir/core): the `<Page>` and `<Footer>` components, and hooks for blocks.
+- [timvir/blocks](/packages/timvir/blocks): all blocks.
+- [timvir/blocks/\*](/packages/timvir/blocks): each block on its own, with the hooks and types that go with it.
+- [timvir/builtins](/packages/timvir/builtins): the components that render the Markdown elements.
+- [timvir/search](/packages/timvir/search): the types of a search provider.
+- [timvir/styles.css](#timvirstylescss): the stylesheet of all components.
+
+## timvir/styles.css
+
+The stylesheet contains the styles of all components in this package.
+Import it once in your app, for example in the root layout.
+
+```tsx
+import "timvir/styles.css";
+```

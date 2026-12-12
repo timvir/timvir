@@ -1,0 +1,54 @@
+# @timvir/mdx/remark
+
+The remark plugin of [@timvir/mdx](/packages/mdx), as the default export.
+
+```tsx
+import remarkPlugin from "@timvir/mdx/remark";
+```
+
+## default
+
+```tsx
+function remarkPlugin(): (tree: Root, file: VFile) => Promise<Root>;
+```
+
+Replaces each `<Sample>` element in an MDX file with a sample of a component.
+A sample is a module whose default export is a React component, at `<component>/samples/<variant>` relative to the MDX file.
+The `.tsx` extension of the file may be omitted from `variant`.
+
+```mdx
+<Sample component=".." variant="basic" />
+```
+
+The element takes the following attributes:
+
+- `variant` is the file name of the sample, without the extension.
+- `component` is the directory of the component, relative to the MDX file.
+  The default is `..`, which matches docs in a `docs/` directory next to the component.
+- `as` is `"component"` to render the sample, or `"source"` to insert its source code as a string.
+  The default is `"component"`.
+- `props` is an object expression whose properties are passed to the sample as props.
+
+Other attributes are passed to the sample as props as well.
+
+To show the source of a sample in a code block, pass it to the [`<Code>`](/blocks/Code) block:
+
+```mdx
+<Code language="tsx">
+  <Sample variant="basic" as="source" />
+</Code>
+```
+
+## Usage with Next.js
+
+Add the plugin to the options of `@next/mdx` in `next.config.ts`:
+
+```tsx
+import createMDX from "@next/mdx";
+
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [require.resolve("@timvir/mdx/remark")],
+  },
+});
+```

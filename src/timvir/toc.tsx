@@ -8,6 +8,28 @@ export default [
     children: [{ label: "Next.js", path: "/getting-started/nextjs" }],
   },
   {
+    label: "Packages",
+    path: "/packages",
+    children: [
+      {
+        label: "timvir",
+        path: "/packages/timvir",
+        children: [
+          { label: "timvir/core", path: "/packages/timvir/core" },
+          { label: "timvir/blocks", path: "/packages/timvir/blocks" },
+          { label: "timvir/builtins", path: "/packages/timvir/builtins" },
+          { label: "timvir/search", path: "/packages/timvir/search" },
+        ],
+      },
+      {
+        label: "@timvir/mdx",
+        path: "/packages/mdx",
+        children: [{ label: "@timvir/mdx/remark", path: "/packages/mdx/remark" }],
+      },
+      { label: "@timvir/macro", path: "/packages/macro" },
+    ],
+  },
+  {
     label: "Blocks",
     path: "/blocks",
     children: [
