@@ -8,7 +8,6 @@ export { Font } from "timvir/blocks/Font";
 export { Grid } from "timvir/blocks/Grid";
 export { Icon } from "timvir/blocks/Icon";
 export { Message } from "timvir/blocks/Message";
-export { States } from "timvir/blocks/States";
 export { Swatch } from "timvir/blocks/Swatch";
 export { Viewport } from "timvir/blocks/Viewport";
 export { WebLink } from "timvir/blocks/WebLink";

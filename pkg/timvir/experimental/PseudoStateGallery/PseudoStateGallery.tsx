@@ -2,8 +2,6 @@
 
 import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
-import { useBlock } from "timvir/core";
-import { layoutStyles } from "../../core/layout";
 import { typography } from "../../core/styles";
 import { cx } from "../../internal/cx";
 import { type PseudoClass, stateClassPrefix } from "./internal/selector";
@@ -14,7 +12,7 @@ import { subscribe } from "./internal/stylesheets";
  */
 const Root = "div";
 
-export type State = "default" | PseudoClass | readonly PseudoClass[];
+type State = "default" | PseudoClass | readonly PseudoClass[];
 
 interface Props extends React.ComponentPropsWithRef<typeof Root> {
   /**
@@ -72,10 +70,8 @@ function labelOf(state: State): string {
   return typeof state === "string" ? state : state.join(" + ");
 }
 
-export function States(props: Props) {
-  const block = useBlock(props);
-
-  const { states = defaultStates, layout = "row", children, className, ...rest } = block.props;
+export function PseudoStateGallery(props: Props) {
+  const { states = defaultStates, layout = "row", children, className, ...rest } = props;
 
   const [settled, setSettled] = React.useState(false);
   const rootRef = React.useRef<HTMLDivElement>(null);
@@ -103,11 +99,11 @@ export function States(props: Props) {
     };
   }, []);
 
-  const rootStyleProps = stylex.props(layoutStyles.block, styles.root, styles[layout]);
+  const rootStyleProps = stylex.props(styles.root, styles[layout]);
 
   return (
     <Root
-      data-timvir-b-states
+      data-timvir-pseudo-state-gallery
       ref={rootRef}
       {...rest}
       {...rootStyleProps}
@@ -116,12 +112,16 @@ export function States(props: Props) {
       {states.map((state) => {
         const label = labelOf(state);
         return (
-          <div key={label} data-timvir-b-states-item {...stylex.props(styles.item, layout === "row" && styles.rowItem)}>
-            <div data-timvir-b-states-label {...stylex.props(typography.base, styles.label)}>
+          <div
+            key={label}
+            data-timvir-pseudo-state-gallery-item
+            {...stylex.props(styles.item, layout === "row" && styles.rowItem)}
+          >
+            <div data-timvir-pseudo-state-gallery-label {...stylex.props(typography.base, styles.label)}>
               {label}
             </div>
             <div
-              data-timvir-b-states-frame
+              data-timvir-pseudo-state-gallery-frame
               className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}
             >
               {children}
@@ -139,7 +139,6 @@ const styles = stylex.create({
    * otherwise makes the space above the frames look larger than below.
    */
   root: {
-    margin: 0,
     paddingBottom: 12,
   },
 

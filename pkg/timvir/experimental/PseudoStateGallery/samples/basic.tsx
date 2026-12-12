@@ -1,17 +1,17 @@
 import * as stylex from "@stylexjs/stylex";
-import { Exhibit } from "../../Exhibit";
-import { States } from "..";
+import { Exhibit } from "../../../blocks/Exhibit";
+import { PseudoStateGallery } from "..";
 
-type Props = Partial<React.ComponentPropsWithoutRef<typeof States>>;
+type Props = Partial<React.ComponentPropsWithoutRef<typeof PseudoStateGallery>>;
 
 export default function Sample(props: Props) {
   return (
     <Exhibit caption="A button in its default, hover, focus-visible and active states.">
-      <States {...props}>
+      <PseudoStateGallery {...props}>
         <button type="button" {...stylex.props(styles.button)}>
           Download
         </button>
-      </States>
+      </PseudoStateGallery>
     </Exhibit>
   );
 }

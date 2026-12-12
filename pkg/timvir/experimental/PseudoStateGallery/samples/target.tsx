@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex";
-import { Exhibit } from "../../Exhibit";
-import { States } from "..";
+import { Exhibit } from "../../../blocks/Exhibit";
+import { PseudoStateGallery } from "..";
 
 interface Props {
   target?: boolean;
@@ -13,25 +13,25 @@ export default function Sample(props: Props) {
     <Exhibit
       caption={
         target
-          ? "The second item has data-timvir-state-target. Only it (and its ancestors) is hovered or focused."
+          ? "The second item has data-timvir-pseudo-state-target. Only it (and its ancestors) is hovered or focused."
           : "Without a target, every item in the menu is hovered or focused at once."
       }
     >
-      <States states={["default", "hover", "focus-visible"]}>
+      <PseudoStateGallery states={["default", "hover", "focus-visible"]}>
         <div role="menu" {...stylex.props(styles.menu)}>
           {["Rename", "Duplicate", "Delete"].map((item, index) => (
             <button
               key={item}
               type="button"
               role="menuitem"
-              data-timvir-state-target={target && index === 1 ? "" : undefined}
+              data-timvir-pseudo-state-target={target && index === 1 ? "" : undefined}
               {...stylex.props(styles.item)}
             >
               {item}
             </button>
           ))}
         </div>
-      </States>
+      </PseudoStateGallery>
     </Exhibit>
   );
 }

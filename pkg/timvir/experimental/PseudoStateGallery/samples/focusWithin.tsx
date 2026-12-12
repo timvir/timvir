@@ -1,19 +1,19 @@
 import * as stylex from "@stylexjs/stylex";
-import { Exhibit } from "../../Exhibit";
-import { States } from "..";
+import { Exhibit } from "../../../blocks/Exhibit";
+import { PseudoStateGallery } from "..";
 
 export default function Sample() {
   return (
     <Exhibit caption="A search field whose border reacts to focus inside it (:focus-within), and to hover.">
-      <States states={["default", "hover", "focus-visible", ["hover", "focus-visible"]]}>
+      <PseudoStateGallery states={["default", "hover", "focus-visible", ["hover", "focus-visible"]]}>
         <label {...stylex.props(styles.field)}>
           <svg aria-hidden width={14} height={14} viewBox="0 0 24 24" {...stylex.props(styles.icon)}>
             <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
             <path d="M16 16l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
-          <input data-timvir-state-target placeholder="Search" {...stylex.props(styles.input)} />
+          <input data-timvir-pseudo-state-target placeholder="Search" {...stylex.props(styles.input)} />
         </label>
-      </States>
+      </PseudoStateGallery>
     </Exhibit>
   );
 }

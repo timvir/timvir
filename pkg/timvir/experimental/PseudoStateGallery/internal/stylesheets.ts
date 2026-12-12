@@ -1,6 +1,6 @@
 import { rewriteSelector, stateClassPrefix, targetAttribute } from "./selector";
 
-export interface Stats {
+interface Stats {
   rules: number;
   rewritten: number;
   rejected: number;
@@ -16,7 +16,7 @@ export interface Stats {
  * so that :not(:hover) works too, and so that rule indices don't shift under
  * CSS-in-JS libraries that track them (styled-components, Emotion).
  */
-export function rewriteStyleSheets(document: Document): Stats {
+function rewriteStyleSheets(document: Document): Stats {
   const start = performance.now();
   const stats: Stats = { rules: 0, rewritten: 0, rejected: 0, unreadable: [], duration: 0 };
 
@@ -109,7 +109,6 @@ const focusRingCSS = (() => {
 
 let subscribers = 0;
 let teardown: undefined | (() => void);
-let latestStats: undefined | Stats;
 
 /**
  * Keeps the page's stylesheets rewritten while at least one subscriber is
@@ -133,19 +132,15 @@ export function subscribe(document: Document): () => void {
   };
 }
 
-export function getStats(): undefined | Stats {
-  return latestStats;
-}
-
 function run(document: Document) {
-  latestStats = rewriteStyleSheets(document);
+  rewriteStyleSheets(document);
 }
 
 function start(document: Document) {
-  let style = document.querySelector<HTMLStyleElement>("style[data-timvir-b-states-style]");
+  let style = document.querySelector<HTMLStyleElement>("style[data-timvir-pseudo-state-gallery-style]");
   if (!style) {
     style = document.createElement("style");
-    style.dataset.timvirBStatesStyle = "";
+    style.dataset.timvirPseudoStateGalleryStyle = "";
     style.textContent = focusRingCSS;
     document.head.append(style);
   }

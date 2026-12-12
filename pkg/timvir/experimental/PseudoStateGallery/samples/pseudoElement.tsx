@@ -1,5 +1,5 @@
-import { Exhibit } from "../../Exhibit";
-import { States } from "..";
+import { Exhibit } from "../../../blocks/Exhibit";
+import { PseudoStateGallery } from "..";
 
 /*
  * Plain CSS, hoisted into <head> by React when the sample renders. It is
@@ -41,11 +41,11 @@ export default function Sample() {
       <style href="timvir-sample-underline" precedence="default">
         {css}
       </style>
-      <States states={["default", "hover", "focus-visible"]}>
+      <PseudoStateGallery states={["default", "hover", "focus-visible"]}>
         <a href="#pseudo-elements" className="timvir-sample-underline">
           Read the changelog
         </a>
-      </States>
+      </PseudoStateGallery>
     </Exhibit>
   );
 }

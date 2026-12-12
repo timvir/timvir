@@ -1,10 +1,10 @@
-export const pseudoClasses = ["hover", "active", "focus", "focus-visible", "focus-within"] as const;
+const pseudoClasses = ["hover", "active", "focus", "focus-visible", "focus-within"] as const;
 
 export type PseudoClass = (typeof pseudoClasses)[number];
 
-export const stateClassPrefix = "timvir-s-";
+export const stateClassPrefix = "timvir-pseudo-";
 
-export const targetAttribute = "data-timvir-state-target";
+export const targetAttribute = "data-timvir-pseudo-state-target";
 
 /*
  * A real :hover and :active match the element under the pointer and its
@@ -22,7 +22,7 @@ const matchesAncestors: Record<PseudoClass, boolean> = {
 const legacyPseudoElements = new Set(["before", "after", "first-line", "first-letter"]);
 
 /**
- * The selector that stands in for the pseudo-class inside a `<States>` frame.
+ * The selector that stands in for the pseudo-class inside a `<PseudoStateGallery>` frame.
  *
  * Without a target, every element inside the frame matches. With a target,
  * only the target (and its ancestors, if the real pseudo-class would match
@@ -50,7 +50,7 @@ function isIdentChar(c: string): boolean {
 
 /**
  * Replaces each user-action pseudo-class in the selector (list) with an
- * :is() that also matches inside a `<States>` frame. Returns undefined when
+ * :is() that also matches inside a `<PseudoStateGallery>` frame. Returns undefined when
  * nothing needed to change.
  *
  * The scanner understands just enough of the selector grammar to find

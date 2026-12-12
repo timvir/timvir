@@ -1,16 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
-import { Exhibit } from "../../Exhibit";
-import { States } from "..";
+import { Exhibit } from "../../../blocks/Exhibit";
+import { PseudoStateGallery } from "..";
 
 export default function Sample() {
   return (
     <Exhibit caption="A card whose arrow moves and title changes color when the card is hovered (stylex.when.ancestor).">
-      <States states={["default", "hover"]}>
+      <PseudoStateGallery states={["default", "hover"]}>
         <a href="#ancestor" {...stylex.props(styles.card, stylex.defaultMarker())}>
           <span {...stylex.props(styles.title)}>Getting started</span>
           <span {...stylex.props(styles.arrow)}>→</span>
         </a>
-      </States>
+      </PseudoStateGallery>
     </Exhibit>
   );
 }

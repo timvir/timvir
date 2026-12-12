@@ -1,16 +1,16 @@
 import * as stylex from "@stylexjs/stylex";
-import { Exhibit } from "../../Exhibit";
-import { States } from "..";
+import { Exhibit } from "../../../blocks/Exhibit";
+import { PseudoStateGallery } from "..";
 
 export default function Sample() {
   return (
     <Exhibit caption="A full-width list row, with the states stacked vertically.">
-      <States layout="column">
+      <PseudoStateGallery layout="column">
         <a href="#layout" {...stylex.props(styles.row)}>
           <span {...stylex.props(styles.title)}>Quarterly report</span>
           <span {...stylex.props(styles.meta)}>Updated 3 days ago</span>
         </a>
-      </States>
+      </PseudoStateGallery>
     </Exhibit>
   );
 }
