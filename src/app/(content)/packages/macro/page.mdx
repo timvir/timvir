@@ -1,21 +1,52 @@
 # @timvir/macro
 
-![npm (scoped)](https://img.shields.io/npm/v/@timvir/macro?style=for-the-badge)
-![GitHub Workflow Status](https://img.shields.io/github/workflow/status/timvir/timvir/Validate?style=for-the-badge)
+![npm](https://img.shields.io/npm/v/@timvir/macro?style=for-the-badge)
 
-The `@timvir/macro` package exports [babel macros](https://github.com/kentcdodds/babel-plugin-macros). To use this in your project,
-you first have to [set up babel](https://github.com/kentcdodds/babel-plugin-macros/blob/master/other/docs/user.md). After that
-you can use the macros.
+[Babel macros](https://github.com/kentcdodds/babel-plugin-macros) that render the samples of a component in JavaScript files, or insert their source code.
+They do the same as the [@timvir/mdx](/packages/mdx) plugin does in MDX files.
 
-The package exports the following macros:
+```sh
+pnpm add @timvir/macro
+```
 
-- `<Sample />`: Replaces itself either with the sample JSX Element, or a JSX Expression Container which contains the source code of the sample.
+To use the macros, [set up babel-plugin-macros](https://github.com/kentcdodds/babel-plugin-macros/blob/main/other/docs/user.md) in your project.
 
-## Exposed Modules
+## Modules
 
-- @timvir/macro <span style={{ opacity: 0.5 }}>(cjs)</span>
+| Module          | Contents                    |
+| --------------- | --------------------------- |
+| `@timvir/macro` | A CommonJS module, the macros |
 
-## Exports
+## @timvir/macro
 
-- @timvir/macro
-  - Sample
+```tsx
+import { Sample, sampleCode } from "@timvir/macro";
+```
+
+### Sample
+
+```tsx
+<Sample component=".." variant="basic" />
+```
+
+Replaces itself with the sample at `<component>/samples/<variant>`, relative to the file.
+It takes the same attributes as the `<Sample>` element of [@timvir/mdx/remark](/packages/mdx/remark):
+
+```tsx
+<Sample variant="basic" props={{ size: "large" }} />
+```
+
+With `as="source"`, it replaces itself with the source code of the sample, as a string.
+
+### sampleCode
+
+```tsx
+function sampleCode(options: { variant: string; component?: string }): string;
+```
+
+Replaces the call with the source code of the sample, as a string literal.
+The options must be an object literal.
+
+```tsx
+const source = sampleCode({ variant: "basic" });
+```

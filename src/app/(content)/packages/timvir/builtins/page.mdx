@@ -1,0 +1,41 @@
+# timvir/builtins
+
+The components that render the Markdown elements in the style of Timvir.
+
+```tsx
+import * as builtins from "timvir/builtins";
+```
+
+Each export is named after the HTML element that it renders, and takes the props of that element.
+
+| Export                                | Element                                                         |
+| ------------------------------------- | --------------------------------------------------------------- |
+| `h1`                                  | Heading                                                         |
+| `h2`, `h3`, `h4`                      | Heading with a link to itself, whose id is derived from its text |
+| `p`                                   | Paragraph                                                       |
+| `a`                                   | Link                                                            |
+| `ul`, `ol`                            | List                                                            |
+| `blockquote`                          | Quote                                                           |
+| `code`                                | Inline code                                                     |
+| `hr`                                  | Horizontal rule                                                 |
+| `table`, `thead`, `tbody`, `tr`, `th`, `td` | Table                                                     |
+| `button`                              | Button, not produced by Markdown                                |
+
+There is no component for `pre`.
+Code blocks are unstyled unless you map `pre` to the [`<Code>`](/blocks/Code) block.
+
+## Usage with MDX
+
+MDX does not take the components from `<Page>`, you have to pass them to MDX yourself.
+In Next.js, return them from `useMDXComponents` in `mdx-components.tsx`:
+
+```tsx
+import * as builtins from "timvir/builtins";
+
+export function useMDXComponents() {
+  return builtins;
+}
+```
+
+Blocks render these components too, through [`useArticleComponents`](/packages/timvir/core#usearticlecomponents) from `timvir/core`.
+If you override some of them for MDX, also pass the overrides to the `mdxComponents` prop of `<Page>`, so that blocks use them as well.
