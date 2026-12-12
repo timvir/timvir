@@ -38,6 +38,10 @@
       "types": "./core/index.d.ts",
       "import": "./core/index.js"
     },
+    "./experimental": {
+      "types": "./experimental/index.d.ts",
+      "import": "./experimental/index.js"
+    },
     "./hooks": {
       "types": "./hooks/index.d.ts",
       "import": "./hooks/index.js"

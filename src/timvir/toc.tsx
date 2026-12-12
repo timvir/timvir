@@ -19,6 +19,7 @@ export default [
           { label: "timvir/blocks", path: "/packages/timvir/blocks" },
           { label: "timvir/builtins", path: "/packages/timvir/builtins" },
           { label: "timvir/search", path: "/packages/timvir/search" },
+          { label: "timvir/experimental", path: "/packages/timvir/experimental" },
         ],
       },
       {
@@ -42,5 +43,10 @@ export default [
       { label: "Viewport", path: "/blocks/Viewport", icon: <Icons.Codepen /> },
       { label: "WebLink", path: "/blocks/WebLink", icon: <Icons.Codepen /> },
     ],
+  },
+  {
+    label: "Experimental",
+    path: "/experimental",
+    children: [{ label: "PseudoStateGallery", path: "/experimental/PseudoStateGallery", icon: <Icons.Codepen /> }],
   },
 ] as const;
