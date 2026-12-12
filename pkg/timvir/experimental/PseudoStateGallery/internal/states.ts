@@ -34,9 +34,13 @@ const implied: Record<PseudoClass, readonly PseudoClass[]> = {
   "focus-within": [],
 };
 
-export function pseudoClassesOf(state: State): PseudoClass[] {
+/**
+ * The class name of the element whose subtree is in the state, or undefined
+ * for the default state.
+ */
+export function stateClassName(state: State): string | undefined {
   if (state === "default") {
-    return [];
+    return undefined;
   }
 
   const set = new Set<PseudoClass>();
@@ -47,7 +51,7 @@ export function pseudoClassesOf(state: State): PseudoClass[] {
     }
   }
 
-  return [...set];
+  return [...set].map((p) => `${stateClassPrefix}${p}`).join(" ");
 }
 
 const legacyPseudoElements = new Set(["before", "after", "first-line", "first-letter"]);

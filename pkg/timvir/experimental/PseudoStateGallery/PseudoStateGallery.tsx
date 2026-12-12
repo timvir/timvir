@@ -4,7 +4,7 @@ import * as stylex from "@stylexjs/stylex";
 import * as React from "react";
 import { typography } from "../../core/styles";
 import { cx } from "../../internal/cx";
-import { pseudoClassesOf, type State, stateClassPrefix } from "./internal/states";
+import { type State, stateClassName } from "./internal/states";
 import { subscribe } from "./internal/stylesheets";
 
 /**
@@ -78,9 +78,7 @@ export function PseudoStateGallery(props: Props) {
           <div {...stylex.props(typography.base, styles.label)}>
             {typeof state === "string" ? state : state.join(" + ")}
           </div>
-          <div className={cx(...pseudoClassesOf(state).map((p) => `${stateClassPrefix}${p}`)) || undefined}>
-            {children}
-          </div>
+          <div className={stateClassName(state)}>{children}</div>
         </div>
       ))}
     </Root>
