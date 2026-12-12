@@ -13,7 +13,7 @@ export default defineConfig({
          * Deployments to production move the baseline, every other
          * deployment is checked against it.
          */
-        mode: process.env.DEPLOYMENT_ENVIRONMENT === "Production" ? "promote" : "check",
+        mode: process.env.DEPLOYMENT_ENVIRONMENT === "production" ? "promote" : "check",
 
         report: { name: "visual-smoke-test" },
       },
