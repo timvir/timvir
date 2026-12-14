@@ -7,6 +7,7 @@ import * as Icons from "../../../../icons";
 import { typography } from "../../../styles";
 import type { Node } from "../types";
 import { Section } from "./Section";
+import { Wordmark } from "./Wordmark";
 
 interface Props extends Omit<React.ComponentPropsWithoutRef<"nav">, "className" | "style"> {
   sx: stylex.StyleXStyles;
@@ -65,7 +66,7 @@ export function Sidebar(props: Props) {
     <nav {...rest} {...stylex.props(props.sx, typography.base, styles.root)}>
       <header {...stylex.props(styles.header)}>
         <div {...stylex.props(styles.headerInner)}>
-          <div {...stylex.props(styles.headerTitle)}>Timvir</div>
+          <Wordmark sx={styles.wordmark} />
           <div {...stylex.props(styles.separator)} />
           <div>Docs</div>
         </div>
@@ -160,11 +161,13 @@ const styles = stylex.create({
     fontSize: "0.875rem",
     lineHeight: 1.3125,
     display: "flex",
+    alignItems: "center",
     gap: "16px",
   },
 
-  headerTitle: {
-    fontWeight: 590,
+  wordmark: {
+    height: "0.9375rem",
+    width: "auto",
   },
 
   separator: {
