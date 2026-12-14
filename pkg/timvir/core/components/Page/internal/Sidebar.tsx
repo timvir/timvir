@@ -6,8 +6,8 @@ import { useContext } from "timvir/context";
 import * as Icons from "../../../../icons";
 import { typography } from "../../../styles";
 import type { Node } from "../types";
-import { Logo } from "./Logo";
 import { Section } from "./Section";
+import { Wordmark } from "./Wordmark";
 
 interface Props extends Omit<React.ComponentPropsWithoutRef<"nav">, "className" | "style"> {
   sx: stylex.StyleXStyles;
@@ -66,10 +66,7 @@ export function Sidebar(props: Props) {
     <nav {...rest} {...stylex.props(props.sx, typography.base, styles.root)}>
       <header {...stylex.props(styles.header)}>
         <div {...stylex.props(styles.headerInner)}>
-          <div {...stylex.props(styles.brand)}>
-            <Logo sx={styles.logo} />
-            <div {...stylex.props(styles.headerTitle)}>Timvir</div>
-          </div>
+          <Wordmark sx={styles.wordmark} />
           <div {...stylex.props(styles.separator)} />
           <div>Docs</div>
         </div>
@@ -168,19 +165,9 @@ const styles = stylex.create({
     gap: "16px",
   },
 
-  brand: {
-    display: "flex",
-    alignItems: "center",
-    gap: "8px",
-  },
-
-  logo: {
-    width: "1.25rem",
-    height: "1.25rem",
-  },
-
-  headerTitle: {
-    fontWeight: 590,
+  wordmark: {
+    height: "0.9375rem",
+    width: "auto",
   },
 
   separator: {
