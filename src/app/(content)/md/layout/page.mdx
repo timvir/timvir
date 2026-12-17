@@ -1,0 +1,170 @@
+import { ColorBar, Exhibit, Grid, Message, Swatch, Viewport } from "timvir/blocks";
+
+export function MetricCard(props) {
+  return (
+    <div style={{ padding: 16, borderRadius: 8, background: "var(--timvir-background-color)", border: "1px solid var(--timvir-border-color)" }}>
+      <div style={{ fontSize: 12, color: "var(--timvir-secondary-text-color)" }}>{props.label}</div>
+      <div style={{ fontSize: 28, fontWeight: 600, marginTop: 4 }}>{props.value}</div>
+      <div style={{ fontSize: 12, marginTop: 4, color: props.delta.startsWith("-") ? "#d9534f" : "#38a585" }}>{props.delta} vs. last week</div>
+    </div>
+  );
+}
+
+export function Row(props) {
+  return (
+    <tr style={{ borderTop: "1px solid var(--timvir-border-color)" }}>
+      {props.cells.map((cell, i) => (
+        <td key={i} style={{ padding: "8px 12px", textAlign: i === 0 ? "left" : "right", whiteSpace: "nowrap" }}>{cell}</td>
+      ))}
+    </tr>
+  );
+}
+
+# Orbit Dashboard Design Spec
+
+> How the Orbit analytics dashboard is laid out, which components it is built from, and the rules that keep it readable at every screen size.
+
+Orbit is the internal analytics dashboard that the growth and support teams open first thing in the morning. It answers three questions: how many people are using the product right now, where they get stuck, and which changes moved the numbers. This document describes the current design, version 3, which replaced the single long report page with a set of focused views.
+
+The spec is written for designers and engineers who work on Orbit. It is not a style guide for the rest of the product, although many of the components described here are shared with the billing and admin areas.
+
+## Overview
+
+The dashboard is organized around a summary row of metric cards, a detailed data table, and a set of charts. Every view follows the same structure, so that people who know one view can find their way around the others without guidance.
+
+<Exhibit caption="The summary row of the Overview view with the four headline metrics." style={{ gridColumn: "lex / rex" }}>
+  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
+    <MetricCard label="Active users" value="12,481" delta="+4.2%" />
+    <MetricCard label="New signups" value="1,093" delta="+11.8%" />
+    <MetricCard label="Churned accounts" value="37" delta="-8.1%" />
+    <MetricCard label="Median session" value="6m 12s" delta="+0.9%" />
+  </div>
+</Exhibit>
+
+The summary row is always visible at the top of a view. The cards below it change with the selected view, but the four headline metrics stay the same, so that a change in one of them is noticed even when someone is looking at something else.
+
+## Layout
+
+Orbit uses a fixed sidebar for navigation and a flexible content area. The content area is a twelve column grid with a gutter of 16 pixels. Components snap to the grid, and their widths are given in columns rather than pixels.
+
+### Column structure
+
+Cards span three columns each, so four of them fill a row. Charts span six or twelve columns, and the data table always spans all twelve. Narrow components such as filters and legends span three columns and sit next to the chart they belong to.
+
+<Viewport src="/docs/components/Grid/samples/basic" />
+
+The preview above shows how the cards reflow when the available width changes. Drag the handles to see the breakpoints described in the next section.
+
+### Breakpoints
+
+Orbit has three breakpoints. Below 768 pixels the sidebar turns into a menu button and the cards stack in a single column. Between 768 and 1280 pixels, two cards fit in a row. Above 1280 pixels, the full twelve column grid is available.
+
+<Message variant="info">
+  The breakpoints are defined in rem, not in pixels, so that they follow the font size that people set in their browser. The pixel values above assume the default font size of 16 pixels.
+</Message>
+
+Charts never shrink below 320 pixels. When a chart would become narrower than that, it moves to its own row instead.
+
+## Metric cards
+
+Metric cards are the most frequently viewed component in Orbit. Each card shows a single number, a label, and the change compared to the previous period.
+
+### Anatomy
+
+A card consists of a label at the top, the value in large type, and a delta line at the bottom. The label uses the secondary text color. The value uses tabular figures, so that numbers in neighboring cards line up when they have the same number of digits.
+
+<Grid style={{ gridColumn: "lex / rex" }}>
+  <Exhibit caption="Default" style={{ margin: 0, gridColumn: "initial" }}>
+    <MetricCard label="Active users" value="12,481" delta="+4.2%" />
+  </Exhibit>
+  <Exhibit caption="Negative change" style={{ margin: 0, gridColumn: "initial" }}>
+    <MetricCard label="Conversion rate" value="3.4%" delta="-0.6%" />
+  </Exhibit>
+  <Exhibit caption="Long label" style={{ margin: 0, gridColumn: "initial" }}>
+    <MetricCard label="Average revenue per account" value="$84" delta="+2.1%" />
+  </Exhibit>
+</Grid>
+
+### States
+
+Cards have three states besides the default: loading, empty, and error. While loading, the value is replaced by a placeholder of the same height, so that the row does not jump when the data arrives. An empty card shows a dash instead of the value. An error state shows a short message and a retry link.
+
+<Message variant="warning">
+  Do not hide a card when its data fails to load. People rely on the position of each metric, and a missing card shifts all the others.
+</Message>
+
+## Data table
+
+The data table lists the individual records behind the metrics, for example the accounts that signed up in the selected period. It is the place where people go when a number in the summary row looks surprising.
+
+<Exhibit caption="The accounts table, sorted by monthly revenue." style={{ gridColumn: "le / re" }}>
+  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, fontVariantNumeric: "tabular-nums" }}>
+    <thead>
+      <tr style={{ color: "var(--timvir-secondary-text-color)" }}>
+        <th style={{ padding: "8px 12px", textAlign: "left", fontWeight: 500 }}>Account</th>
+        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500 }}>Plan</th>
+        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500 }}>Seats</th>
+        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500 }}>Monthly revenue</th>
+        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500 }}>Sessions (7d)</th>
+        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500 }}>Last active</th>
+        <th style={{ padding: "8px 12px", textAlign: "right", fontWeight: 500 }}>Signed up</th>
+      </tr>
+    </thead>
+    <tbody>
+      <Row cells={["Halcyon Logistics", "Enterprise", "240", "$9,600", "4,812", "2 minutes ago", "Mar 3, 2024"]} />
+      <Row cells={["Bramble & Co", "Business", "58", "$2,320", "1,207", "14 minutes ago", "Jan 19, 2025"]} />
+      <Row cells={["Northwind Studio", "Business", "41", "$1,640", "988", "1 hour ago", "Aug 8, 2024"]} />
+      <Row cells={["Lumen Health", "Team", "22", "$660", "431", "3 hours ago", "Oct 27, 2025"]} />
+      <Row cells={["Quarry Labs", "Team", "9", "$270", "156", "Yesterday", "Feb 2, 2026"]} />
+    </tbody>
+  </table>
+</Exhibit>
+
+The table spans the full width of the content area, because it often has more columns than fit into the text column, and horizontal scrolling makes comparisons between columns hard.
+
+### Sorting
+
+Every column can be sorted. Clicking a column header sorts by that column in descending order, clicking it again reverses the order. The current sort column is marked with an arrow next to its header. Text columns sort alphabetically, date columns by the underlying timestamp, not by the displayed relative time.
+
+### Density
+
+The table has two densities. The default density uses 40 pixel rows and suits most views. The compact density uses 32 pixel rows and is meant for views where people scan long lists, such as the support queue. The density is remembered per view.
+
+## Charts
+
+Charts show how the metrics develop over time. Orbit uses line charts for continuous values and bar charts for counts per period. Pie charts are not used, because the differences between similar slices are hard to read.
+
+### Color scale
+
+Series are colored with a sequential scale based on the brand green. The scale has four steps, and a chart never shows more than four series. Additional series are grouped into "Other".
+
+<div style={{ gridColumn: "lex / rex", marginBottom: "2rem" }}>
+  <ColorBar values={["#a0dbc2", "#60c19f", "#1a896b", "#0e6d54"]} />
+</div>
+
+The individual colors of the scale are listed below. The darkest step is reserved for the series that the view is about, for example the current period when comparing it with the previous one.
+
+<Grid style={{ gridColumn: "le / re", gridGap: 6 }}>
+  <Swatch value="#a0dbc2" name="Series 4" ancestry="Green 200" />
+  <Swatch value="#60c19f" name="Series 3" ancestry="Green 400" />
+  <Swatch value="#1a896b" name="Series 2" ancestry="Green 600" />
+  <Swatch value="#0e6d54" name="Series 1" ancestry="Green 800" />
+</Grid>
+
+### Sparklines
+
+Sparklines are small charts without axes that sit inside metric cards and table cells. They show the shape of a trend, not exact values. A sparkline always covers the same period as the card or row it belongs to, and its vertical scale starts at the smallest value in that period, not at zero.
+
+## Accessibility
+
+Every chart has a text alternative that describes the trend in one sentence, for example "Active users grew from 11,900 to 12,481 over the last seven days". The data table is the accessible fallback for all charts in a view, so every value that a chart shows also appears in the table.
+
+Colors are never the only way to tell series apart. Line charts use different dash patterns in addition to the color, and bar charts label each bar directly when there is room.
+
+<Message variant="alert">
+  The two lightest steps of the color scale do not meet the contrast requirements for text. Use them for areas and lines only, never for labels.
+</Message>
+
+## Changelog
+
+Version 3 introduced the summary row, the twelve column grid, and the compact table density. Version 2 added the support queue view. Version 1 was a single report page that was replaced in its entirety.

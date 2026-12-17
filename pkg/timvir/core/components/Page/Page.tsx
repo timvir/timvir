@@ -10,7 +10,7 @@ import { tocSearch } from "../../../search/internal";
 import { layoutStyles } from "../../layout";
 import { Commands } from "../Commands";
 import { NavigationFooter } from "../NavigationFooter";
-import { Sidebar } from "./internal";
+import { type Heading, OnThisPage, Sidebar } from "./internal";
 import type { Node } from "./types";
 
 /**
@@ -199,6 +199,9 @@ export function Page(props: Props) {
     },
   );
 
+  const articleRef = React.useRef<HTMLDivElement>(null);
+  const { headings, start } = useOutline(articleRef);
+
   return (
     <Provider value={context}>
       <Root {...rest} {...stylex.props(styles.root)}>
@@ -220,10 +223,13 @@ export function Page(props: Props) {
         />
 
         <div {...stylex.props(styles.contentContainer)}>
-          <div {...stylex.props(styles.content, layoutStyles.grid)}>{children}</div>
+          <div ref={articleRef} {...stylex.props(styles.content, layoutStyles.gridWithAside)}>
+            {children}
+            <OnThisPage articleRef={articleRef} headings={headings} start={start} />
+          </div>
 
           <div {...stylex.props(styles.marginTopAuto)}>
-            <NavigationFooter navigation={navigation} toc={toc} />
+            <NavigationFooter navigation={navigation} toc={toc} grid={layoutStyles.gridWithAside} />
 
             {Footer && <Footer />}
           </div>
@@ -290,9 +296,62 @@ const styles = stylex.create({
     gridArea: "content",
   },
   content: {
+    position: "relative",
+    isolation: "isolate",
     wordBreak: "break-word",
   },
 });
+
+function useOutline(articleRef: React.RefObject<HTMLElement | null>) {
+  const [outline, setOutline] = React.useState<{ headings: readonly Heading[]; start: number }>({
+    headings: [],
+    start: 0,
+  });
+
+  React.useEffect(() => {
+    const article = articleRef.current;
+    if (!article) {
+      return;
+    }
+
+    const update = () => {
+      const headings: Heading[] = [];
+      for (const element of article.querySelectorAll<HTMLElement>(":scope > h2[id], :scope > h3[id]")) {
+        headings.push({
+          id: element.id,
+          level: element.tagName === "H2" ? 2 : 3,
+          text: element.textContent ?? "",
+        });
+      }
+
+      const title = article.querySelector<HTMLElement>(":scope > h1");
+      const start = title ? title.offsetTop : 0;
+
+      setOutline((previous) =>
+        previous.start === start && isSameHeadings(previous.headings, headings) ? previous : { headings, start },
+      );
+    };
+
+    update();
+
+    const mutationObserver = new MutationObserver(update);
+    mutationObserver.observe(article, { childList: true });
+
+    const resizeObserver = new ResizeObserver(update);
+    resizeObserver.observe(article);
+
+    return () => {
+      mutationObserver.disconnect();
+      resizeObserver.disconnect();
+    };
+  }, [articleRef]);
+
+  return outline;
+}
+
+function isSameHeadings(a: readonly Heading[], b: readonly Heading[]) {
+  return a.length === b.length && a.every((heading, i) => heading.id === b[i]?.id && heading.text === b[i]?.text);
+}
 
 function useHotkeys(
   trigger: {
