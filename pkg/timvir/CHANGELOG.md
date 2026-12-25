@@ -1,5 +1,12 @@
 # timvir
 
+## 0.4.1
+
+### Patch Changes
+
+- **Show the hover, focus and active styles of a component side by side** ([#4124](https://github.com/timvir/timvir/pull/4124)) - The new `timvir/experimental` module holds components that are not yet part of the stable API, and can change or be removed in any release. Its first component, `PseudoStateGallery`, renders a component once per interactive state inside an `Exhibit`, so readers see how it reacts to hover, focus and press without interacting with it, and visual tests capture every state in a single screenshot.
+- **Show the Timvir wordmark in the sidebar header** ([#4139](https://github.com/timvir/timvir/pull/4139)) - The sidebar header now shows the Timvir wordmark, the logo next to the name, instead of the plain "Timvir" title. The wordmark follows the `prefers-color-scheme` media feature, like the rest of the page.
+
 ## 0.4.0
 
 ### Minor Changes
