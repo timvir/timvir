@@ -17,7 +17,7 @@
     "@stylexswc/postcss-plugin": "^0.20.2",
     "@stylexswc/rollup-plugin": "^0.20.2",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@urnerys/playwright": "^0.6.0",
     "babel-plugin-macros": "^3.1.0",
