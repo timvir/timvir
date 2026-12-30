@@ -15,6 +15,14 @@ const Root = "div";
 interface Props extends React.ComponentPropsWithoutRef<typeof Root> {
   navigation: Value["navigation"];
   toc: readonly Node[];
+
+  /**
+   * Replaces the grid of the root element. It must define the `lc` and `rc` lines, at which
+   * the links are placed.
+   *
+   * @defaultValue a grid which matches `layoutStyles.grid`
+   */
+  grid?: stylex.StyleXStyles;
 }
 
 function flatten(n: Node, parents: Node[]): Array<{ parents: Node[]; label: string; path: string }> {
@@ -32,7 +40,7 @@ function flatten(n: Node, parents: Node[]): Array<{ parents: Node[]; label: stri
 }
 
 export function NavigationFooter(props: Props) {
-  const { navigation, toc, ...rest } = props;
+  const { navigation, toc, grid, ...rest } = props;
 
   const { Link, usePathname } = navigation;
   const pathname = usePathname();
@@ -61,7 +69,7 @@ export function NavigationFooter(props: Props) {
   const next = toLink(index + 1);
 
   return (
-    <Root {...rest} {...stylex.props(typography.base, styles.root)}>
+    <Root {...rest} {...stylex.props(typography.base, styles.root, grid ?? styles.grid)}>
       <div {...stylex.props(styles.container)}>
         {prev && (
           <Link href={prev.href} {...stylex.props(styles.link, styles.prev)}>
@@ -88,7 +96,8 @@ const styles = stylex.create({
   root: {
     marginTop: "auto",
     padding: "130px 0 80px",
-
+  },
+  grid: {
     /*
      * This grid layout replicates the layout of the main content area.
      */
