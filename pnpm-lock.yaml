@@ -21,14 +21,14 @@ importers:
         specifier: ^16.5.3
         version: 16.5.3(@mdx-js/loader@3.1.1)
       '@playwright/test':
-        specifier: ^1.65.1
-        version: 1.65.1
+        specifier: ^1.66.1
+        version: 1.66.1
       '@stylexjs/stylex':
         specifier: ^0.19.2
         version: 0.19.2
       '@stylexswc/nextjs-plugin':
         specifier: ^0.20.2
-        version: 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(next@16.5.3(@playwright/test@1.65.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(next@16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@stylexswc/postcss-plugin':
         specifier: ^0.20.2
         version: 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))
@@ -46,7 +46,7 @@ importers:
         version: 19.3.0(@types/react@19.3.4)
       '@urnerys/playwright':
         specifier: ^0.6.0
-        version: 0.6.0(@playwright/test@1.65.1)
+        version: 0.6.0(@playwright/test@1.66.1)
       babel-plugin-macros:
         specifier: ^3.1.0
         version: 3.1.0
@@ -73,7 +73,7 @@ importers:
         version: 3.0.0
       next:
         specifier: ^16.5.3
-        version: 16.5.3(@playwright/test@1.65.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -932,8 +932,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@playwright/test@1.65.1':
-    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+  '@playwright/test@1.66.1':
+    resolution: {integrity: sha512-JDVkFvGJAOGyod8pCw6ts/Xz/IWaL0zo9VFLMRwZhrHocq2jEohmLJo1urZBTISHj2OGodaJX9y+O5Jpi85TgA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -2133,13 +2133,13 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  playwright-core@1.65.1:
-    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.1:
-    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -3059,9 +3059,9 @@ snapshots:
   '@oxc-resolver/binding-win32-x64-msvc@11.24.2':
     optional: true
 
-  '@playwright/test@1.65.1':
+  '@playwright/test@1.66.1':
     dependencies:
-      playwright: 1.65.1
+      playwright: 1.66.1
 
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
@@ -3209,14 +3209,14 @@ snapshots:
     dependencies:
       styleq: 0.2.1
 
-  '@stylexswc/nextjs-plugin@0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(next@16.5.3(@playwright/test@1.65.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+  '@stylexswc/nextjs-plugin@0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))(@swc/helpers@0.5.24)(next@16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
     dependencies:
       '@stylexswc/plugin-shared': 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))
       '@stylexswc/rs-compiler': 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))
       '@stylexswc/rspack-plugin': 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))
       '@stylexswc/turbopack-plugin': 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))
       '@stylexswc/webpack-plugin': 0.20.2(@swc/core@1.16.31(@swc/helpers@0.5.24))
-      next: 16.5.3(@playwright/test@1.65.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      next: 16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-rspack: 16.5.3(@swc/helpers@0.5.24)
     transitivePeerDependencies:
       - '@module-federation/runtime-tools'
@@ -3476,9 +3476,9 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@urnerys/playwright@0.6.0(@playwright/test@1.65.1)':
+  '@urnerys/playwright@0.6.0(@playwright/test@1.66.1)':
     dependencies:
-      '@playwright/test': 1.65.1
+      '@playwright/test': 1.66.1
 
   acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:
@@ -4245,7 +4245,7 @@ snapshots:
       - '@module-federation/runtime-tools'
       - '@swc/helpers'
 
-  next@16.5.3(@playwright/test@1.65.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  next@16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@next/env': 16.5.3
       '@next/safe-image-optimization': 0.0.5
@@ -4265,7 +4265,7 @@ snapshots:
       '@next/swc-linux-x64-musl': 16.5.3
       '@next/swc-win32-arm64-msvc': 16.5.3
       '@next/swc-win32-x64-msvc': 16.5.3
-      '@playwright/test': 1.65.1
+      '@playwright/test': 1.66.1
       babel-plugin-react-compiler: 1.0.0
       sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
@@ -4367,11 +4367,11 @@ snapshots:
 
   picomatch@4.0.7: {}
 
-  playwright-core@1.65.1: {}
+  playwright-core@1.66.1: {}
 
-  playwright@1.65.1:
+  playwright@1.66.1:
     dependencies:
-      playwright-core: 1.65.1
+      playwright-core: 1.66.1
 
   postcss@8.5.23:
     dependencies:
